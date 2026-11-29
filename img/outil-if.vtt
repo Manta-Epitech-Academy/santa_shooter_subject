@@ -7,7 +7,7 @@ touche relâchée : btn(3) est faux, rien
 touche appuyée : btn(3) est vrai, le bonnet avance
 
 00:05.200 --> 00:07.300
-relâchée : faux, le bonnet s'arrête
+relâchée : faux, le bonnet ne bouge plus
 
 00:07.300 --> 00:11.700
 appuyée encore : vrai, il avance de nouveau

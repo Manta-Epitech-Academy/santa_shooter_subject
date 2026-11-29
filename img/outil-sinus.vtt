@@ -1,10 +1,10 @@
 WEBVTT
 
 00:00.000 --> 00:05.000
-math.sin : l'ombre d'un point qui tourne
+math.sin : la hauteur d'un point qui tourne
 
 00:05.000 --> 00:10.300
-l'ombre devient la hauteur de l'ennemi
+la hauteur du point devient celle de l'ennemi
 
 00:10.300 --> 00:17.000
 amplitude : la hauteur des vagues

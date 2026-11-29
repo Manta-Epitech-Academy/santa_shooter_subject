@@ -76,7 +76,7 @@ class LaFonction(Scene):
         self.wait(0.5)
 
         self.next_section("dans le jeu : check_collision renvoie true ou false")
-        self.play(FadeOut(p), run_time=0.2)
+        self.play(FadeOut(p), FadeOut(ecran.cadre), *[FadeOut(x) for x in sorties], run_time=0.3)
         p = phrase("check_collision : deux sprites entrent, la fonction renvoie true ou false")
         nom2 = code("check_collision", 24, ALERTE).move_to(nom)
         lampe = Dot(radius=0.2, color=GRIS).move_to(machine.get_corner(UR) + LEFT * 0.35 + DOWN * 0.3)
