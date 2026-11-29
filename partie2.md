@@ -99,6 +99,8 @@ Une grosse étoile est proche, une petite est loin. Si les proches vont plus vit
 
 **Ton objectif :** les étoiles accélèrent quand le joueur avance, ralentissent quand il recule, sans jamais s'arrêter.
 
+![Le joueur avance vers la droite : les étoiles défilent plus vite. Il recule : elles ralentissent, sans jamais s'arrêter.](img/fx-vitesse.gif)
+
 **C'est réussi si :** on sent l'accélération rien qu'en regardant le ciel.
 
 ### Particules
@@ -174,6 +176,8 @@ Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique d
 
 **Ton objectif :** une bande de sol dans la carte, qui défile toute seule en bas de l'écran.
 
+![Une bande de sol en bas de l'écran, qui défile toute seule sans trou ni saut.](img/fx-sol.gif)
+
 **C'est réussi si :** le sol défile sans trou ni saut.
 
 ## Jeu
@@ -218,12 +222,16 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 
 **Ton objectif :** un nombre de tirs affiché, qui baisse à chaque tir et remonte avec le temps.
 
+![Z enfoncé : chaque tir retire une munition. À zéro, le bouton ne fait rien ; les munitions remontent avec le temps et le tir repart.](img/jeu-munitions.gif)
+
 **C'est réussi si :** à zéro, le bouton ne fait rien, puis refonctionne.
 
 ### Difficulté
 <!-- ws: {type: exercise, id: gameplay-difficulte} -->
 
 **Ton objectif :** un réglage qui grandit avec le temps de jeu : la vitesse ou le nombre des ennemis.
+
+![Le temps passe et la vitesse des ennemis grandit : après une minute, ils traversent bien plus vite.](img/jeu-difficulte.gif)
 
 **C'est réussi si :** la partie est visiblement plus dure après une minute.
 
@@ -286,7 +294,7 @@ end
 ### Tables : le missile
 <!-- ws: {type: exercise, id: refactor-bullet, requires: [refactor-joueur]} -->
 
-La même forme que le joueur, pour le missile. C'est elle que les armes attendent.
+La même forme que le joueur, pour le missile. C'est elle que les armes attendent. Les animations des tables et de `self` sont dans « Tables : le joueur ».
 
 #### Mise en application
 <!-- ws:doit -->
@@ -298,7 +306,7 @@ La même forme que le joueur, pour le missile. C'est elle que les armes attenden
 ### Tables : l'ennemi
 <!-- ws: {type: exercise, id: refactor-enemy, requires: [refactor-joueur]} -->
 
-La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
+La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Les animations des tables et de `self` sont dans « Tables : le joueur ».
 
 #### Mise en application
 <!-- ws:doit -->
@@ -312,6 +320,20 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 ### Sinusoïde
 <!-- ws: {type: exercise, id: gameplay-sinusoide} -->
 
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **`math.sin(t)`** renvoie un nombre entre -1 et 1 qui monte et descend quand `t` grandit. Multiplié, il devient une hauteur en pixels.
+>
+> ![math.sin, l'ombre d'un point qui tourne : elle monte et descend entre 1 et -1. L'ombre devient la hauteur de l'ennemi, qui avance et ondule. Le curseur amplitude règle la hauteur des vagues, le curseur vitesse les resserre. Amplitude 100 : la vague dépasse l'écran, l'ennemi sort par le haut et le bas.](img/outil-sinus.webp)
+> <!-- ws:anim {src: img/outil-sinus.webm, chapters: img/outil-sinus.vtt} -->
+>
+> Doc Lua (en anglais) : [`math.sin`](https://www.lua.org/manual/5.3/manual.html#pdf-math.sin)
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
 **Ton objectif :** l'ennemi avance vers la gauche en ondulant de haut en bas. `math.sin` et un compteur d'images sont tes outils.
 
 **C'est réussi si :** des vagues régulières, sans jamais sortir par le haut ou le bas.
@@ -319,12 +341,38 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 ### Vagues
 <!-- ws: {type: exercise, id: gameplay-vagues, requires: [refactor-enemy]} -->
 
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une liste d'ennemis**, comme ta liste d'étoiles. `table.remove(liste, i)` retire l'élément `i` ; quand `#liste` vaut 0, la vague est passée.
+>
+> ![Une vague : une liste d'ennemis, une carte par ennemi. À chaque image, la boucle fait avancer chaque ennemi. Un ennemi touché est retiré de la liste, les cartes suivantes glissent. Quand le nombre d'ennemis vaut 0, la vague suivante arrive.](img/outil-vagues.webp)
+> <!-- ws:anim {src: img/outil-vagues.webm, chapters: img/outil-vagues.vtt} -->
+>
+> Doc Lua (en anglais) : [`table.remove`](https://www.lua.org/manual/5.3/manual.html#pdf-table.remove)
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
 **Ton objectif :** plusieurs ennemis apparaissent en groupe, dans une liste, comme tes étoiles. La vague suivante arrive quand la première est passée ou détruite.
 
 **C'est réussi si :** les collisions marchent avec chaque ennemi de la vague.
 
 ### Boss
 <!-- ws: {type: exercise, id: gameplay-boss, requires: [refactor-enemy]} -->
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une case de plus dans la table** : un boss est un ennemi avec des points de vie.
+>
+> ![Le boss est un ennemi avec une case de plus dans sa table, vie, et une barre au-dessus de lui. Chaque missile qui le touche lui retire 1 : la barre baisse, le boss reste. À 0 seulement, le boss est retiré et le score monte de 500.](img/outil-boss.webp)
+> <!-- ws:anim {src: img/outil-boss.webm, chapters: img/outil-boss.vtt} -->
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
 
 **Ton objectif :** un ennemi plus gros, qui encaisse plusieurs missiles, et qui apparaît de temps en temps.
 
@@ -337,6 +385,8 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 
 **Ton objectif :** deux missiles au même appui, un au-dessus et un en dessous.
 
+![Un appui sur Z : deux missiles sont tirés, un au-dessus et un en dessous, et chacun touche son ennemi.](img/armes-double.gif)
+
 **C'est réussi si :** chaque missile touche séparément.
 
 ### Triple tir
@@ -344,10 +394,24 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 
 **Ton objectif :** trois missiles tirés en même temps : un tout droit, un vers le haut, un vers le bas.
 
+![Un appui sur Z : trois missiles sont tirés, un tout droit, un vers le haut, un vers le bas, et ils s'écartent en avançant.](img/armes-triple.gif)
+
 **C'est réussi si :** les trois missiles s'écartent en avançant.
 
 ### Tir plus rapide
 <!-- ws: {type: exercise, id: gameplay-tir-rapide, requires: [refactor-bullet]} -->
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Un temps de recharge** : un compteur d'images qui descend de 1 à chaque image ; on ne tire que quand il vaut 0, et un tir le remet au départ.
+>
+> ![Z reste enfoncé : un missile est tiré, puis la jauge de recharge se vide d'un cran par image ; tant qu'elle n'est pas vide, rien ne part. Le curseur recharge à 10 : les tirs sont plus serrés. À 0 : un missile à chaque image, un trait continu, trop facile.](img/outil-recharge.webp)
+> <!-- ws:anim {src: img/outil-recharge.webm, chapters: img/outil-recharge.vtt} -->
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
 
 **Ton objectif :** moins d'attente entre deux tirs, réglée par un compteur d'images.
 
@@ -355,6 +419,18 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 
 ### Homing missile
 <!-- ws: {type: exercise, id: gameplay-homing-missile, requires: [refactor-bullet]} -->
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une vitesse qui se corrige** : à chaque image, on ajoute à la vitesse du missile une petite part de la direction vers l'ennemi.
+>
+> ![Au ralenti, à chaque image une petite correction orange tourne la flèche de vitesse du missile vers l'ennemi, qui monte et descend. À vitesse réelle, le missile vire et le suit. Correction 0 : il file tout droit et rate. Correction 1 : il tourne d'un coup, sans virage.](img/outil-homing.webp)
+> <!-- ws:anim {src: img/outil-homing.webm, chapters: img/outil-homing.vtt} -->
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
 
 **Ton objectif :** à chaque image, la vitesse du missile se corrige vers l'ennemi le plus proche.
 
@@ -364,6 +440,8 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent.
 <!-- ws: {type: exercise, id: gameplay-laser} -->
 
 **Ton objectif :** bouton enfoncé, une ligne part du joueur vers la droite et touche tout ennemi qu'elle croise. Rien ne se déplace.
+
+![Z enfoncé : une ligne part du joueur vers la droite et touche sans délai l'ennemi qu'elle croise.](img/armes-laser.gif)
 
 **C'est réussi si :** le laser se voit, et touche sans délai.
 

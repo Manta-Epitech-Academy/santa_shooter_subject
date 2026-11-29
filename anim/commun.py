@@ -363,3 +363,25 @@ class Reglage(VGroup):
     def placer(self, pos):
         self.shift(pos - self.rail.get_center())
         return self
+
+
+class Sillage(VMobject):
+    """La trace d'un objet qui bouge, comme TracedPath, mais qui repart de zéro quand
+    l'objet saute (remis à droite, replacé au départ) : jamais de grand trait à travers
+    l'écran. `longueur` : le nombre de points gardés."""
+
+    def __init__(self, f, couleur=LU, epaisseur=3, longueur=90, saut=0.8, opacite=0.7):
+        super().__init__(stroke_color=couleur, stroke_width=epaisseur, stroke_opacity=opacite)
+        self.f, self.longueur, self.saut, self.pts = f, longueur, saut, []
+        self.add_updater(lambda m, dt: m.suivre())
+
+    def suivre(self):
+        p = np.array(self.f())
+        if self.pts and np.linalg.norm(p - self.pts[-1]) > self.saut:
+            self.pts = []
+        self.pts.append(p)
+        self.pts = self.pts[-self.longueur:]
+        if len(self.pts) > 1:
+            self.set_points_as_corners(self.pts)
+        else:
+            self.set_points_as_corners([p, p])
