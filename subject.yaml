@@ -13,13 +13,23 @@ project:
   summary: "Programmez votre propre jeu de tir, en Lua, avec TIC-80."
   entrypoint: "intro.md"
 
+# The subject's own stylesheet, linked on its pages: the variable names of the prose
+# in the colour of their object, the same as in the animations (§3.2c).
+style: style.css
+
+# The front door: one sentence and one picture, the platform does the layout (§3.2b).
+cover:
+  media: img/intro-demo.gif
+  poster: img/intro-demo.png     # still for readers who asked for reduced motion
+  tagline: "Programme ton propre jeu de tir, en Lua, dans TIC-80."
+
 # The web app shown beside the instructions (PLAN.md §14). Same dist as pypong:
 # both subjects are written for the TIC-80 editor, only the language differs.
 runtime:
   engine: "TIC-80"
   language: "lua"
   id: "tic80"
-  version: "bf64803"          # tic80-web-editor commit the dist was built from (Lua REPL panel, xterm.js)
+  version: "3892c7a"          # tic80-web-editor_runtime main (REPL Lua, onglets de la cartouche, zoom fractionnaire)
   title: "TIC-80"
   pane:
     placement: side           # side | bottom

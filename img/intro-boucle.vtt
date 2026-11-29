@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:02.700
+x = 0 : une seule fois, au lancement
+
+00:02.700 --> 00:08.300
+x = x + 1 : x = 0 + 1, donc x = 1
+
+00:08.300 --> 00:11.900
+cls efface l'écran, spr dessine le bonnet
+
+00:11.900 --> 00:20.666
+et on recommence : 60 fois par seconde
+

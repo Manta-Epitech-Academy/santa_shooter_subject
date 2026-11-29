@@ -14,6 +14,7 @@ Contenu d'atelier au format **convention 2.0**, prêt à être importé dans une
 | `visual_effects2.md` | document de l'atelier |
 | `code_refactor3.md` | document de l'atelier |
 | `gameplay4.md` | document de l'atelier |
+| `anim/` | les scènes [manim](https://www.manim.community/) qui produisent les animations `img/*.webp` et leurs vidéos à chapitres ; une scène par idée expliquée |
 
 Le texte est du Markdown normal, lisible tel quel sur GitHub. Tout ce dont la plateforme a besoin est porté par des commentaires HTML `<!-- ws: ... -->`, invisibles à la lecture. La structure de l'atelier est lue dans les titres : il n'y a pas de sommaire à tenir à jour.
 
@@ -22,7 +23,7 @@ Le texte est du Markdown normal, lisible tel quel sur GitHub. Tout ce dont la pl
 - **Mode** : `instructor_led`
 - **Validation** : `checkpoint`
 - **Points par étape** : `25` par défaut
-- **Runtime** : TIC-80 (`tic80` épinglé en `bf64803`) — [tic80-web-editor_runtime](https://github.com/kevin-cazal/tic80-web-editor_runtime)
+- **Runtime** : TIC-80 (`tic80` épinglé en `3892c7a`) — [tic80-web-editor_runtime](https://github.com/kevin-cazal/tic80-web-editor_runtime)
 
 ## Mettre cet atelier en ligne
 
