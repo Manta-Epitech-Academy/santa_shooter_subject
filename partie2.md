@@ -148,6 +148,9 @@ Poussière, neige, flammes, explosion : un effet de particules. Ici, l'ennemi ex
 > ```
 >
 > Doc Lua (en anglais) : [`table.remove`](https://www.lua.org/manual/5.3/manual.html#pdf-table.remove)
+>
+> ![Pourquoi à l'envers : en avançant, on retire la carte 2, la carte 3 glisse à sa place et i passe à 3 : elle est sautée et reste dans la liste. À l'envers, ce qui glisse a déjà été vu : rien n'est sauté. Le -1 est le pas du for : i part de la fin et descend de 1.](img/outil-envers.webp)
+> <!-- ws:anim {src: img/outil-envers.webm, chapters: img/outil-envers.vtt} -->
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -155,7 +158,7 @@ Poussière, neige, flammes, explosion : un effet de particules. Ici, l'ennemi ex
 
 **Ton objectif :** une liste de particules. À chaque collision, plusieurs naissent au point de contact, chacune avec sa vitesse et sa vie.
 
-![Le missile touche l'ennemi : huit particules naissent au point d'impact, s'écartent, puis sont retirées. Le score monte de 100.](img/particules-explosion.gif)
+![Le missile touche l'ennemi : huit particules naissent au point d'impact, s'écartent, puis sont retirées.](img/particules-explosion.gif)
 
 **C'est réussi si :** l'explosion part du contact, et il ne reste rien une seconde plus tard.
 
@@ -335,12 +338,12 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 > -- ✚ au démarrage : le temps de jeu, à 0
 > function TIC()
 >   -- ✚ le temps de jeu augmente de 1
->   -- ◀ l'ennemi avance : sa vitesse augmente avec le temps de jeu
+>   -- ◀ l'ennemi avance : vitesse = vitesse de départ − temps ÷ un grand nombre (elle est négative : elle grandit vers la gauche)
 >   -- ...
 > end
 > ```
 >
-> ![À chaque image le temps de jeu augmente de 1. La vitesse de l'ennemi vaut sa vitesse de départ plus le temps divisé par un grand nombre, et l'ennemi avance de cette vitesse.](img/aide-difficulte.png)
+> ![À chaque image le temps de jeu augmente de 1. La vitesse de l'ennemi vaut sa vitesse de départ moins le temps divisé par un grand nombre : elle est négative, donc elle grandit vers la gauche, et l'ennemi avance de cette vitesse.](img/aide-difficulte.png)
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -367,7 +370,7 @@ Les vagues, le boss, le double tir veulent plusieurs ennemis ou plusieurs missil
 
 > 🧰 **Une table avec des cases nommées** : `player.x` se lit « la case `x` de la boîte `player` ».
 >
-> ![Six variables éparpillées, en rouge pour le joueur et en vert pour l'ennemi : x, y, player_speed, ex, ey, vex. Les trois du joueur se rangent dans une boîte player, avec des cases x, y, speed. player.x se lit : la case x de la boîte player. Puis les trois de l'ennemi forment une boîte enemy, avec les mêmes noms de cases.](img/refactor-tables.webp)
+> ![Cinq variables éparpillées, en rouge pour le joueur et en vert pour l'ennemi : x, y, ex, ey, vex. Les deux du joueur se rangent dans une boîte player, avec des cases x et y. player.x se lit : la case x de la boîte player, ici 20. Puis les trois de l'ennemi forment une boîte enemy, avec des cases x, y, speed](img/refactor-tables.webp)
 > <!-- ws:anim {src: img/refactor-tables.webm, chapters: img/refactor-tables.vtt} -->
 
 > 🧰 **Une fonction dans une table, et `self`** : écrite avec `:`, la fonction reçoit la table sous le nom `self`.
@@ -390,7 +393,7 @@ Les vagues, le boss, le double tir veulent plusieurs ennemis ou plusieurs missil
 Le premier objet à ranger. Sa forme t'est donnée ; à toi d'y déplacer le code.
 
 ```lua
-player = {x = 0, y = 68, speed = 1.5}
+player = {x = 20, y = 60}
 
 function player:update()
   -- le mouvement et les limites
@@ -410,27 +413,78 @@ end
 
 ### Tables : le missile
 <!-- ws: {type: exercise, id: refactor-bullet, requires: [refactor-joueur]} -->
+<!-- étape de modelage : la forme de la fonction qui fabrique un missile est donnée volontairement -->
 
-La même forme que le joueur, pour le missile. C'est elle que les armes attendent. Les animations des tables et de `self` sont dans « Tables : le joueur ».
+Les armes tirent plusieurs missiles à la fois. Une seule table `bullet` ne suffit pas : il faut pouvoir en fabriquer autant qu'on veut. Une fonction le fait : à chaque appel, elle crée une nouvelle table, avec ses propres nombres et ses fonctions, et la renvoie.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **Une fonction qui fabrique une table** : chaque appel crée une table neuve. Deux appels, deux missiles, chacun avec son `x` et son `y`.
+>
+> ![nouveau_missile est un tampon. Chaque appel imprime une nouvelle carte avec ses propres nombres : un premier missile en x = 20, y = 54, un deuxième en x = 20, y = 66. Le premier avance, le deuxième ne bouge pas : ce sont deux tables différentes. Avec bullet = b1 puis bullet2 = bullet, il n'y a qu'une carte, deux noms.](img/outil-fabrique.webp)
+> <!-- ws:anim {src: img/outil-fabrique.webm, chapters: img/outil-fabrique.vtt} -->
+>
+> Les animations des tables et de `self` sont dans « Tables : le joueur ».
+<!-- /ws:toolbox -->
+
+La forme t'est donnée ; à toi d'y déplacer le code du missile.
+
+```lua
+function nouveau_missile(x, y)
+  local m = {x = x, y = y, speed = 0}
+
+  function m:update()
+    -- le mouvement, et la remise prêt à être tiré
+  end
+
+  function m:draw()
+    -- l'affichage
+  end
+
+  return m
+end
+
+bullet = nouveau_missile(-10, -10)
+```
 
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** une table `bullet` avec <var class="missile">x</var>, <var class="missile">y</var>, <var class="missile">speed</var>, `bullet:update()` pour le mouvement et la remise prêt à être tiré, `bullet:draw()`. La collision avec l'ennemi lit `bullet.x` et `bullet.y`.
+**Ton objectif :** `bullet` est fabriqué par `nouveau_missile`. `TIC()` appelle `bullet:update()` puis `bullet:draw()`. La collision avec l'ennemi lit `bullet.x` et `bullet.y`.
 
 **C'est réussi si :** plus de <var class="missile">mx</var>, <var class="missile">my</var>, <var class="missile">vmx</var>, et le tir marche comme avant.
 
 ### Tables : l'ennemi
 <!-- ws: {type: exercise, id: refactor-enemy, requires: [refactor-joueur]} -->
+<!-- étape de modelage : la forme de la fonction qui fabrique un ennemi est donnée volontairement -->
 
-La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Les animations des tables et de `self` sont dans « Tables : le joueur ».
+Les vagues et le boss veulent plusieurs ennemis. Même méthode que le missile : une fonction fabrique un ennemi neuf à chaque appel. L'animation de la fabrique est dans « Tables : le missile ».
+
+```lua
+function nouvel_ennemi(x, y)
+  local e = {x = x, y = y, speed = -1}
+
+  function e:update()
+    -- le mouvement, et le replacement à droite
+  end
+
+  function e:draw()
+    -- l'affichage
+  end
+
+  return e
+end
+
+enemy = nouvel_ennemi(240, 60)
+```
 
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** une table `enemy`, `enemy:update()` pour le mouvement et le replacement à droite, `enemy:draw()`. Les deux collisions lisent `enemy.x` et `enemy.y`.
+**Ton objectif :** `enemy` est fabriqué par `nouvel_ennemi`. `TIC()` appelle `enemy:update()` puis `enemy:draw()`. Les deux collisions lisent `enemy.x` et `enemy.y`.
 
-**C'est réussi si :** plus de <var class="ennemi">ex</var>, <var class="ennemi">ey</var>, <var class="ennemi">vex</var>, <var class="ennemi">vey</var>, et l'ennemi traverse comme avant.
+**C'est réussi si :** plus de <var class="ennemi">ex</var>, <var class="ennemi">ey</var>, <var class="ennemi">vex</var>, et l'ennemi traverse comme avant.
 
 ## Ennemis
 
@@ -488,12 +542,12 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
-> -- ◀ au démarrage : enemy → une liste enemies, remplie de 3 ennemis
+> -- ◀ au démarrage : enemy → une liste enemies, remplie par 3 appels à nouvel_ennemi
 > function TIC()
 >   -- ◀ l'ennemi avance → pour chaque ennemi de la liste
 >   -- ◀ collision missile / ennemi → pour chaque ennemi ; un ennemi touché est retiré de la liste
 >   -- ✚ un ennemi sorti à gauche est retiré de la liste
->   -- ✚ la liste est vide ? on la remplit de 3 nouveaux ennemis à droite
+>   -- ✚ la liste est vide ? 3 nouveaux appels à nouvel_ennemi, à droite
 >   cls(0)
 >   -- ◀ on dessine l'ennemi → pour chaque ennemi de la liste
 > end
@@ -502,6 +556,17 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > ![À chaque image, chaque ennemi de la liste avance. S'il est touché par le missile ou sorti à gauche, il est retiré de la liste. Quand la liste est vide, on la remplit de 3 nouveaux ennemis à droite.](img/aide-vagues.png)
 >
 > Au plus simple : 3 ennemis par vague, tous à la même vitesse. Un ennemi sorti à gauche est retiré, comme un ennemi touché : la vague se termine toujours. Pour retirer en parcourant la liste, parcours-la à l'envers, comme les particules.
+
+> 🧰 **Si tu as aussi fait Double tir** : il y a une liste de missiles ET une liste d'ennemis. La collision devient « chaque missile contre chaque ennemi » : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
+>
+> ```lua
+> -- pour chaque missile de bullets
+> --   pour chaque ennemi de enemies
+> --     ce missile touche cet ennemi ? les deux sont retirés de leur liste
+> ```
+>
+> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour.](img/outil-imbrique.webp)
+> <!-- ws:anim {src: img/outil-imbrique.webm, chapters: img/outil-imbrique.vtt} -->
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -567,8 +632,10 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 >
 > ```lua
 > -- ◀ au démarrage : la table bullet → une liste bullets, vide
+> -- ◀ ton tir actuel devient une fonction tir_simple() : elle insère 1 missile (nouveau_missile) dans la liste
+> -- ✚ une fonction tir_double() : elle insère 2 missiles, en y - 6 et en y + 6
 > function TIC()
->   -- ◀ Z : le missile est tiré → Z vient d'être appuyé (btnp) : 2 missiles insérés, en y - 6 et y + 6
+>   -- ◀ Z vient d'être appuyé (btnp) : on appelle tir_double()
 >   -- ◀ le missile avance → pour chaque missile de la liste ; sorti à droite : retiré
 >   -- ◀ collision missile / ennemi → pour chaque missile ; un missile qui touche est retiré
 >   cls(0)
@@ -579,12 +646,23 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > ![Quand Z vient d'être appuyé (btnp), deux missiles sont insérés dans la liste, en y moins 6 et en y plus 6. À chaque image, chaque missile avance ; sorti à droite ou s'il touche un ennemi, il est retiré de la liste.](img/aide-double.png)
 >
 > Avec `btn`, deux missiles seraient insérés à chaque image tant que Z est enfoncé : `btnp(4)` est vrai seulement à l'image de l'appui. Cette carte crée la liste des missiles : Triple tir et Tir plus rapide la réutilisent.
+
+> 🧰 **Si tu as aussi fait Vagues** : il y a une liste de missiles ET une liste d'ennemis. La collision devient « chaque missile contre chaque ennemi » : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
+>
+> ```lua
+> -- pour chaque missile de bullets
+> --   pour chaque ennemi de enemies
+> --     ce missile touche cet ennemi ? les deux sont retirés de leur liste
+> ```
+>
+> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour.](img/outil-imbrique.webp)
+> <!-- ws:anim {src: img/outil-imbrique.webm, chapters: img/outil-imbrique.vtt} -->
 <!-- /ws:toolbox -->
 
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** deux missiles au même appui, un au-dessus et un en dessous.
+**Ton objectif :** deux missiles au même appui, un au-dessus et un en dessous. Ton tir simple reste dans sa fonction `tir_simple()` : il resservira dans « Changer d'arme ».
 
 ![Un appui sur Z : deux missiles sont tirés, un au-dessus et un en dessous, et chacun touche son ennemi.](img/armes-double.gif)
 
@@ -600,13 +678,16 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 >
 > ```lua
 > function TIC()
->   -- ◀ Z vient d'être appuyé : 3 missiles insérés, chacun avec sa vitesse en y (vers le haut, 0, vers le bas)
+>   -- ✚ une fonction tir_triple() : 3 missiles insérés, chacun avec sa vitesse en y (vers le haut, 0, vers le bas)
+>   -- ◀ Z vient d'être appuyé : on appelle tir_triple() ; tir_simple() et tir_double() restent
 >   -- ◀ pour chaque missile : il avance en x et en y
 >   -- ...
 > end
 > ```
 >
 > ![Quand Z vient d'être appuyé, trois missiles sont insérés, avec une vitesse en y de moins 0,7, 0 et 0,7. À chaque image, chaque missile avance en x et en y ; sorti de l'écran, il est retiré de la liste.](img/aide-triple.png)
+
+> 🧰 **Si tu as aussi fait Vagues** : la collision est « chaque missile contre chaque ennemi », comme dans la carte Double tir : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -676,6 +757,8 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > ```
 >
 > ![À chaque image, si l'ennemi est plus bas que le missile, vy augmente de 0,1, sinon vy diminue de 0,1 ; vy reste entre moins 2 et 2. Puis le missile avance en x et en y.](img/aide-homing.png)
+
+> 🧰 **Si tu as aussi fait Vagues** : le missile suit le premier ennemi de la liste, `enemies[1]`. Quand la liste est vide, il va tout droit.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -700,7 +783,8 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > ```lua
 > function TIC()
 >   -- le joueur bouge
->   -- ✚ Z enfoncé ? l'ennemi est touché s'il est à droite du joueur et si la ligne passe entre son y et y + 8
+>   -- ✚ une fonction tir_laser() : l'ennemi est touché s'il est à droite du joueur et si la ligne passe entre son y et y + 8
+>   -- ✚ Z enfoncé ? on appelle tir_laser() ; les autres tirs restent dans leurs fonctions
 >   cls(0)
 >   -- ✚ Z enfoncé ? une ligne du joueur jusqu'au bord droit
 >   -- on dessine
@@ -710,6 +794,8 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 > ![Quand Z est enfoncé, une ligne part de la sortie du bonnet jusqu'à x égal 240. L'ennemi est touché s'il est à droite du joueur et si la ligne passe entre son y et y plus 8 ; il est alors replacé à droite.](img/aide-laser.png)
 >
 > Le test est la moitié de la collision de la partie 1 : seulement l'axe Y, plus la condition « à droite du joueur ».
+
+> 🧰 **Si tu as aussi fait Vagues** : le test se fait pour chaque ennemi de la liste ; chaque ennemi traversé par la ligne est touché.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -724,7 +810,7 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 ### Changer d'arme
 <!-- ws: {type: exercise, id: gameplay-changer-arme} -->
 
-Chaque arme que tu as codée existe seule, dans sa propre carte. Cette carte les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
+Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, `tir_laser()`… Cette carte les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -738,7 +824,7 @@ Chaque arme que tu as codée existe seule, dans sa propre carte. Cette carte les
 >
 > Doc TIC-80 (en anglais) : [`btnp`](https://github.com/nesbox/TIC-80/wiki/btnp)
 
-> 🧰 **Une variable qui dit quelle arme est active** : un nombre, 1 pour la première arme, 2 pour la deuxième. Au tir, un `if` par arme choisit le code de tir à exécuter.
+> 🧰 **Une variable qui dit quelle arme est active** : un nombre, 1 pour la première arme, 2 pour la deuxième. Au tir, un `if` par arme appelle la fonction de cette arme.
 
 > 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -746,7 +832,7 @@ Chaque arme que tu as codée existe seule, dans sa propre carte. Cette carte les
 > -- ✚ au démarrage : arme = 1
 > function TIC()
 >   -- ✚ X vient d'être appuyé (btnp(5)) ? arme passe à la suivante ; après la dernière, revient à 1
->   -- ◀ Z : un if par arme ; seul le code de tir de l'arme active s'exécute
+>   -- ◀ Z : selon arme, on appelle tir_simple(), tir_double() ou tir_laser()
 >   cls(0)
 >   -- on dessine
 >   -- ✚ on écrit le nom de l'arme active

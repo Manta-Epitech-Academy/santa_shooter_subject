@@ -9,7 +9,8 @@ player_speed=1.5
 bullet_x=-10
 bullet_y=-10
 bullet_speed=0
-enemy_x=200
+enemy_x=520
+fired=false
 enemy_y=60
 enemy_speed=-1.2
 score=0
@@ -25,11 +26,11 @@ end
 t=0
 function TIC()
 	t=t+1
-	if t == 20 then bullet_x = player_x bullet_y = player_y bullet_speed = 3 end
+	if not fired and enemy_x < 150 then fired = true bullet_x = player_x bullet_y = player_y bullet_speed = 3 end
 	if bullet_x > W then bullet_x = -8 bullet_y = -8 bullet_speed = 0 end
 	bullet_x = bullet_x + bullet_speed
 	enemy_x = enemy_x + enemy_speed
-	if check_collision(bullet_x, bullet_y, 8, 4, enemy_x, enemy_y, 8, 8) then spawn_particles(enemy_x + 4, enemy_y + 4) bullet_x = -10 bullet_y = -10 bullet_speed = 0 enemy_x = W + 60 enemy_y = 30 score = score + 100 end
+	if check_collision(bullet_x, bullet_y, 8, 4, enemy_x, enemy_y, 8, 8) then spawn_particles(enemy_x + 4, enemy_y + 4) bullet_x = -10 bullet_y = -10 bullet_speed = 0 enemy_x = W + 60 enemy_y = 30 end
 	for i,s in ipairs(stars) do s.x = s.x - s.speed if s.x < 0 then s.x = W end end
 	for i=#particles,1,-1 do local p = particles[i] p.x = p.x + p.vx p.y = p.y + p.vy p.life = p.life - 1 if p.life <= 0 then table.remove(particles, i) end end
 	cls(0)
@@ -37,8 +38,7 @@ function TIC()
 	spr(0, player_x, player_y, 0, 1, 0, 0, 2)
 	spr(1, bullet_x, bullet_y, 0, 1, 0, 0, 2)
 	spr(16, enemy_x, enemy_y, 0, 1, 0, 0, 2)
-	for i,p in ipairs(particles) do pix(p.x, p.y, 9) end
-	print(string.format('SCORE: %d', score))
+	for i,p in ipairs(particles) do circ(p.x, p.y, 1, 4) end
 end
 
 -- <TILES>
