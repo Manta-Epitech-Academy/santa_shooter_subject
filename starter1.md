@@ -378,37 +378,16 @@ L'ennemi passe sur le bonnet sans que rien n'arrive. Quand ils se touchent, les 
 ## Enemy VS Bullet
 <!-- ws: {type: exercise, id: collision-enemy-bullet} -->
 
-Même méthode entre le missile et l'ennemi. Cette fois, toucher rapporte des points.
-
-<!-- ws:toolbox -->
-### Boîte à outils
-
-> 🧰 **`print(texte, x, y, couleur)`** écrit sur l'écran. Après `cls`, sinon le texte est effacé.
->
-> ```lua
-> print("BONJOUR", 10, 20)
-> ```
->
-> Doc TIC-80 (en anglais) : [`print`](https://github.com/nesbox/TIC-80/wiki/print#parameters)
-
-> 🧰 **`..`** colle un texte et un nombre.
->
-> ```lua
-> vies = 3
-> print("VIES: " .. vies)   --> VIES: 3
-> ```
->
-> Doc Lua (en anglais) : [la concaténation](https://www.lua.org/manual/5.3/manual.html#3.4.6)
-<!-- /ws:toolbox -->
+Même méthode entre le missile et l'ennemi. Cette fois, c'est toi qui touches.
 
 ### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** une variable `score`, +100 par ennemi touché, affichée à l'écran. Le missile est remis prêt à être tiré, l'ennemi replacé à droite.
+**Ton objectif :** une condition qui détecte le contact entre le missile et l'ennemi. Le missile est remis prêt à être tiré, l'ennemi replacé à droite.
 
-![Le missile touche l'ennemi : le missile et l'ennemi disparaissent et le score passe de 0 à 100.](img/collision-tir-score.gif)
+![Le missile touche l'ennemi : le missile est remis prêt à être tiré, l'ennemi est replacé à droite à une autre hauteur.](img/collision-tir.gif)
 
-**C'est réussi si :** le score monte à chaque ennemi touché, pas quand le missile le rate.
+**C'est réussi si :** l'ennemi touché repart de la droite, et un missile qui le rate ne fait rien.
 
 ## Bonus : fonction check_collision
 <!-- ws: {type: exercise, id: collision-check-collision, optional: true} -->
@@ -442,6 +421,6 @@ Tes deux tests font le même calcul avec des variables différentes. Un code éc
 
 ## Fin de la partie 1
 
-Ton jeu est jouable : le joueur bouge, il tire, les ennemis arrivent et le score monte.
+Ton jeu est jouable : le joueur bouge, il tire, les ennemis arrivent et tombent sous tes missiles.
 
-Dans la partie suivante, tu vas t'occuper de ce que le joueur voit.
+La suite est à toi : un menu de cartes, effets, score, ennemis, armes, dans l'ordre que tu veux.

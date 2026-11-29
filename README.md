@@ -11,9 +11,7 @@ Contenu d'atelier au format **convention 2.0**, prêt à être importé dans une
 | `subject.yaml` | la fiche d'identité du sujet : nom, ordre de lecture, runtime, défauts |
 | `intro.md` | document de l'atelier (page d'entrée) |
 | `starter1.md` | document de l'atelier |
-| `visual_effects2.md` | document de l'atelier |
-| `code_refactor3.md` | document de l'atelier |
-| `gameplay4.md` | document de l'atelier |
+| `partie2.md` | document de l'atelier : le menu de la partie 2 |
 | `anim/` | les scènes [manim](https://www.manim.community/) qui produisent les animations `img/*.webp` et leurs vidéos à chapitres ; une scène par idée expliquée |
 
 Le texte est du Markdown normal, lisible tel quel sur GitHub. Tout ce dont la plateforme a besoin est porté par des commentaires HTML `<!-- ws: ... -->`, invisibles à la lecture. La structure de l'atelier est lue dans les titres : il n'y a pas de sommaire à tenir à jour.

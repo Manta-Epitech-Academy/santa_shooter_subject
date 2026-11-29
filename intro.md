@@ -8,14 +8,12 @@ Dans un quart d'heure, ton Père Noël bouge déjà. À la fin, le jeu a ton cie
 
 ![Le jeu fini : un ciel étoilé en parallaxe, le bonnet qui tire, l'ennemi touché qui explose en particules, le score qui monte.](img/intro-demo.gif)
 
-## Les quatre parties
+## Les deux parties
 
-1. **Le jeu de base.** Un joueur qui bouge et qui tire, des ennemis, un score.
-2. **Effets visuels.** Un ciel étoilé, du parallaxe, des particules, des bonus au choix.
-3. **Refactor du code.** Ranger les variables du jeu dans des tables.
-4. **Gameplay.** Des défis indépendants, dans l'ordre que tu veux.
+1. **Le jeu de base.** Un joueur qui bouge et qui tire, des ennemis à toucher. Les étapes se suivent.
+2. **Ton jeu, à toi.** Un menu de cartes dans l'ordre que tu veux : ciel étoilé, particules, son, score, nouveaux ennemis, nouvelles armes. Certaines cartes en attendent une autre.
 
-Chaque partie se débloque quand la précédente est validée.
+La partie 2 s'ouvre quand la partie 1 est validée.
 
 ## Comment ça marche
 
