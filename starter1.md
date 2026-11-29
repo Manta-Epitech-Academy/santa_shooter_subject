@@ -4,17 +4,68 @@ Un joueur qui bouge, qui tire, des ennemis, un score. Les étapes se font dans l
 
 # Intro
 
-1. Clique sur **Ouvrir TIC-80** : la console s'ouvre à côté des instructions.
+## Découvrir TIC-80
+<!-- ws: {type: exercise, id: intro-tic80, validation: quiz} -->
+
+TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une manette, et un éditeur pour écrire le jeu en Lua. Dans cette étape, tu lances un jeu, tu changes une ligne de son code, et tu réponds à trois questions.
+
+<!-- ws:toolbox -->
+### Boîte à outils
+
+> 🧰 **La fenêtre TIC-80** a trois zones : à gauche le jeu et sa console, à droite l'éditeur de code, dessous le terminal Lua.
+>
+> ![Le bouton Ouvrir TIC-80, encadré, ouvre la fenêtre à côté du sujet : à gauche le jeu avec sa console, encadrée, à droite l'éditeur de code, dessous le terminal Lua.](img/tic80-fenetre.png)
+
+> 🧰 **La console** est la zone du jeu quand aucun jeu ne tourne. Clique dedans, puis tape une commande et Entrée :
+>
+> | commande | effet |
+> |---|---|
+> | `run` | lance le jeu |
+> | `studio` | ouvre les éditeurs : sprites, carte, sons, musique |
+> | <kbd>Échap</kbd> | arrête le jeu et revient à la console |
+
+> 🧰 **Le terminal Lua**, sous l'éditeur, exécute une ligne de Lua et affiche le résultat, sans toucher à ton jeu. C'est là que tu essaies les exemples des boîtes à outils.
+
+> 🧰 **Un jeu, c'est une boucle.** TIC-80 appelle ta fonction `TIC` 60 fois par seconde : à chaque appel, le jeu change ses nombres, efface l'écran, puis dessine.
+>
+> ![La boucle de jeu, x en rouge comme le bonnet. x = 0 s'exécute une fois. Puis TIC tourne : x = 0 + 1 donne x = 1, cls vide l'écran, spr dessine le bonnet à la position x. Tour après tour, de plus en plus vite : le bonnet avance d'un pixel par image.](img/intro-boucle.webp)
+> <!-- ws:anim {src: img/intro-boucle.webm, chapters: img/intro-boucle.vtt} -->
+<!-- /ws:toolbox -->
+
+### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** lancer le jeu d'exemple, changer son texte, et essayer une ligne dans le terminal Lua.
+
+1. Clique sur **Ouvrir TIC-80** : la fenêtre s'ouvre à côté des instructions.
    <!-- ws:cue runtime -->
-2. À gauche le jeu, à droite l'éditeur de code, dessous un terminal Lua pour essayer les exemples.
-3. Dans la console : `run` lance le jeu, `studio` ouvre les éditeurs, <kbd>Échap</kbd> revient à la console.
+2. Clique dans la console, tape `run` puis Entrée. Le jeu d'exemple démarre : les flèches déplacent le personnage.
 
-![Le bouton Ouvrir TIC-80, encadré, ouvre la fenêtre à côté du sujet : à gauche le jeu avec sa console, encadrée, à droite l'éditeur de code, dessous le terminal Lua.](img/tic80-fenetre.png)
+   ![Dans la console, run puis Entrée : le jeu d'exemple démarre, le personnage se déplace avec les flèches et le texte HELLO WORLD! est affiché.](img/intro-run.gif)
 
-**Un jeu, c'est une boucle.** TIC-80 appelle ta fonction `TIC` 60 fois par seconde.
+3. Appuie sur <kbd>Échap</kbd> : le jeu s'arrête, la console revient.
+4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par ton prénom, en majuscules. Relance avec `run` : ton prénom s'affiche.
+5. Dans le terminal Lua, tape `1 + 1` puis Entrée : Lua répond `2`.
 
-![La boucle de jeu, x en rouge comme le bonnet. x = 0 s'exécute une fois. Puis TIC tourne : x = 0 + 1 donne x = 1, cls vide l'écran, spr dessine le bonnet à la position x. Tour après tour, de plus en plus vite : le bonnet avance d'un pixel par image.](img/intro-boucle.webp)
-<!-- ws:anim {src: img/intro-boucle.webm, chapters: img/intro-boucle.vtt} -->
+**C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux trois questions.
+
+<!-- ws: {type: quiz, id: intro-tic80-1, title: "La boucle de jeu", kind: single} -->
+> Combien de fois par seconde TIC-80 appelle-t-il ta fonction `TIC` ?
+- A. Une fois, au lancement
+- B. 60 fois
+- C. À chaque appui sur une touche
+
+<!-- ws: {type: quiz, id: intro-tic80-2, title: "Lancer le jeu", kind: single} -->
+> Dans la console, quelle commande lance le jeu ?
+- A. `run`
+- B. `studio`
+- C. `start`
+
+<!-- ws: {type: quiz, id: intro-tic80-3, title: "Essayer une ligne de Lua", kind: single} -->
+> Où tapes-tu une ligne de Lua pour l'essayer sans changer ton jeu ?
+- A. Dans l'éditeur de sprites
+- B. Dans le terminal Lua, sous l'éditeur
+- C. Dans la console du jeu
 
 # Mouvement joueur
 
