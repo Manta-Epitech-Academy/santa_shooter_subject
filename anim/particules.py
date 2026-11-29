@@ -1,5 +1,5 @@
 # Partie 2, « Particules » : les trois ingrédients. L'ennemi touché reste en
-# silhouette à l'endroit de l'émission ; les particules naissent là, chacune
+# silhouette à l'endroit de l'émission ; les particules sont créées là, chacune
 # avec sa vitesse ; un curseur « vie » règle combien d'images elles durent,
 # et la liste se vide quand vie tombe à 0.
 #
@@ -58,9 +58,9 @@ class LesParticules(Scene):
                 g.add(code(f"vie = {reste:>2}", 22, CHANGE if reste > 5 else FAUX).move_to(c[0].get_center() + RIGHT * 0.35))
             return g.set_opacity(montre.get_value())
 
-        self.next_section("l'émetteur : elles naissent toutes au même point")
+        self.next_section("l'émetteur : elles sont toutes créées au même point")
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("l'émetteur : 8 particules naissent là où était l'ennemi")
+        p = phrase("l'émetteur : 8 particules sont créées là où était l'ennemi")
         self.play(FadeIn(p), run_time=0.3)
         etiq = vies()
         for d, c, e in zip(points, cartes, etiq):
@@ -80,9 +80,9 @@ class LesParticules(Scene):
         points.add_updater(bouger)
         self.play(t.animate.set_value(6), run_time=1.2, rate_func=linear)
 
-        self.next_section("la longévité : vie baisse, à 0 on la retire")
+        self.next_section("la durée de vie : vie baisse, à 0 on la retire")
         self.play(FadeOut(p), run_time=0.3)
-        p = phrase("la longévité : vie baisse de 1 par image, à 0 la particule est retirée")
+        p = phrase("la durée de vie : vie baisse de 1 par image, à 0 la particule est retirée")
         self.play(FadeIn(p), t.animate.set_value(20), run_time=2.8, rate_func=linear)
         self.play(*[FadeOut(c) for c in cartes], montre.animate.set_value(0), run_time=0.5); self.wait(0.4)
 
@@ -96,5 +96,5 @@ class LesParticules(Scene):
         self.play(t.animate.set_value(50), run_time=3.0, rate_func=linear)
         self.play(*[FadeOut(c) for c in cartes], montre.animate.set_value(0), run_time=0.4)
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("la liste grandit à chaque explosion, et se vide toute seule")
+        p = phrase("la liste grandit à chaque explosion, et se vide quand chaque vie atteint 0")
         self.play(FadeIn(p), run_time=0.3); self.wait(1.4)

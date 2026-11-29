@@ -1,14 +1,14 @@
 # Ton jeu, à toi
 <!-- ws: {type: chapter, topology: free} -->
 
-Ton jeu marche. Maintenant, il devient le tien : choisis les cartes qui te tentent, dans l'ordre que tu veux. Certaines en attendent une autre, elle est indiquée sur la carte.
+Ton jeu fonctionne. Dans cette partie, tu choisis les fonctionnalités supplémentaires à ajouter, dans l'ordre que tu veux. Certaines demandent d'en avoir fait une autre avant : elle est indiquée dans la fonctionnalité.
 
 ## Effets
 
 ### Ciel étoilé
 <!-- ws: {type: exercise, id: fx-ciel-etoile} -->
 
-Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semble avancer dans la nuit.
+Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semble avancer.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -55,6 +55,23 @@ Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semb
 > ```
 >
 > Doc TIC-80 (en anglais) : [`circ`](https://github.com/nesbox/TIC-80/wiki/circ), [`pix`](https://github.com/nesbox/TIC-80/wiki/pix)
+
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+>
+> ```lua
+> -- ✚ au démarrage : une liste vide, puis une boucle qui y insère
+> --   50 étoiles, chacune avec x, y et une taille au hasard (1 à 5)
+> function TIC()
+>   -- le joueur bouge, il tire, l'ennemi avance
+>   -- ✚ une boucle sur la liste : chaque étoile avance vers la gauche ;
+>   --   sortie à gauche, elle est replacée à droite
+>   cls(0)
+>   -- ✚ une boucle sur la liste : chaque étoile est dessinée avec sa taille
+>   -- on dessine le joueur, le missile, l'ennemi (après les étoiles : ils passent devant)
+> end
+> ```
+>
+> ![Au démarrage, une liste vide, puis une boucle de 1 à 50 qui insère une étoile avec x, y et une taille au hasard. À chaque image, une boucle sur la liste : l'étoile avance vers la gauche ; sortie à gauche, elle est replacée à droite. Après cls, chaque étoile est dessinée avec sa taille.](img/aide-ciel.png)
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -66,20 +83,34 @@ Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semb
 
 ![Les 50 étoiles défilent vers la gauche, toutes à la même vitesse, le bonnet au milieu.](img/etoiles-defilement.gif)
 
-**C'est réussi si :** le ciel ne se vide jamais, et les étoiles n'ont pas toutes la même taille.
+**C'est réussi si :** il y a toujours des étoiles à l'écran, et elles n'ont pas toutes la même taille.
 
 ### Parallaxe
 <!-- ws: {type: exercise, id: fx-parallaxe, requires: [fx-ciel-etoile]} -->
 
-Une grosse étoile est proche, une petite est loin. Si les proches vont plus vite, l'œil voit de la profondeur.
+Une grosse étoile paraît proche, une petite paraît loin. Si les grosses vont plus vite que les petites, le ciel semble avoir de la profondeur.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
 > 🧰 **Perspective et parallaxe** : un objet proche paraît plus gros, et plus rapide. Par la fenêtre d'un train, les poteaux filent, les montagnes ne bougent pas.
 >
-> ![Deux ciels côte à côte, les mêmes étoiles. À gauche, toutes à la même vitesse : plat. À droite, un curseur coefficient monte de 0 à 1 : les grosses étoiles, proches, vont plus vite que les petites, on voit de la profondeur. Il redescend : la profondeur disparaît.](img/parallaxe-profondeur.webp)
+> ![Deux ciels côte à côte, les mêmes étoiles. À gauche, toutes à la même vitesse : pas de profondeur. À droite, un curseur coefficient monte de 0 à 1 : les grosses étoiles, proches, vont plus vite que les petites, le ciel semble avoir de la profondeur. Il redescend : la profondeur disparaît.](img/parallaxe-profondeur.webp)
 > <!-- ws:anim {src: img/parallaxe-profondeur.webm, chapters: img/parallaxe-profondeur.vtt} -->
+
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+>
+> ```lua
+> function TIC()
+>   -- ...
+>   -- ◀ dans la boucle qui fait avancer les étoiles :
+>   --   la vitesse de chaque étoile dépend de sa taille (taille × un coefficient)
+>   cls(0)
+>   -- on dessine
+> end
+> ```
+>
+> ![À chaque image, une boucle sur la liste : la vitesse de l'étoile vaut sa taille multipliée par un coefficient, et l'étoile avance de cette vitesse vers la gauche. Une grosse étoile va vite, une petite lentement.](img/aide-parallaxe.png)
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -89,7 +120,7 @@ Une grosse étoile est proche, une petite est loin. Si les proches vont plus vit
 
 ![Le ciel en parallaxe : les grosses étoiles vont plus vite que les petites, trois vitesses visibles.](img/parallaxe-ciel.gif)
 
-**C'est réussi si :** des couches d'étoiles glissent à des vitesses différentes.
+**C'est réussi si :** les étoiles de tailles différentes défilent à des vitesses différentes.
 
 ### Vitesse du vaisseau
 <!-- ws: {type: exercise, id: fx-bonus-vitesse, requires: [fx-parallaxe]} -->
@@ -97,7 +128,7 @@ Une grosse étoile est proche, une petite est loin. Si les proches vont plus vit
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- au démarrage
@@ -114,7 +145,7 @@ Une grosse étoile est proche, une petite est loin. Si les proches vont plus vit
 >
 > ![La logique d'une image : les étoiles avancent toutes seules selon leur taille, sans changement. Puis on calcule de combien le joueur a avancé depuis l'image précédente, et chaque étoile avance en plus de ce mouvement multiplié par sa taille et un petit coefficient. Enfin on retient la position du joueur.](img/aide-vitesse.png)
 >
-> Le mouvement des étoiles de la carte Ciel étoilé reste tel quel : il donne l'impression d'avancer même sans toucher aux flèches. Cette carte ajoute un mouvement en plus, à part. Avec un petit coefficient, quand le joueur recule, le ciel ralentit sans s'arrêter.
+> Le mouvement des étoiles de Ciel étoilé reste tel quel : il donne l'impression d'avancer même sans toucher aux flèches. Cette fonctionnalité ajoute un mouvement en plus, à part. Avec un petit coefficient, quand le joueur recule, le ciel ralentit sans s'arrêter.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -124,19 +155,19 @@ Une grosse étoile est proche, une petite est loin. Si les proches vont plus vit
 
 ![Le joueur avance vers la droite : les étoiles défilent plus vite. Il recule : elles ralentissent, sans jamais s'arrêter.](img/fx-vitesse.gif)
 
-**C'est réussi si :** on sent l'accélération rien qu'en regardant le ciel.
+**C'est réussi si :** les étoiles défilent plus vite quand le joueur avance, plus lentement quand il recule, et jamais à vitesse 0.
 
 ### Particules
 <!-- ws: {type: exercise, id: fx-particules} -->
 
-Poussière, neige, flammes, explosion : un effet de particules. Ici, l'ennemi explose quand il est touché.
+Un effet de particules : beaucoup de petits points, chacun avec sa vitesse et sa durée. Ici, l'ennemi touché explose en particules.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🧰 **Les trois ingrédients** : un émetteur (où elles naissent), une physique (comment elles bougent), une longévité (quand elles disparaissent).
+> 🧰 **Les trois ingrédients** : un émetteur (où elles sont créées), une physique (comment elles bougent), une durée de vie (quand elles sont retirées).
 >
-> ![Le missile touche l'ennemi, qui reste en silhouette. L'émetteur : huit particules naissent à ce point, huit cartes dans la liste. La physique : chacune a sa flèche de vitesse et avance d'autant par image. La longévité : vie baisse de 1 par image, à 0 la particule est retirée et la liste se vide. Un curseur vie à 50 : les mêmes particules durent plus longtemps et vont plus loin.](img/particules-trois-ingredients.webp)
+> ![Le missile touche l'ennemi, qui reste en silhouette. L'émetteur : huit particules sont créées à ce point, huit cartes dans la liste. La physique : chacune a sa flèche de vitesse et avance d'autant par image. La durée de vie : vie baisse de 1 par image, à 0 la particule est retirée et la liste se vide. Un curseur vie à 50 : les mêmes particules durent plus longtemps et vont plus loin.](img/particules-trois-ingredients.webp)
 > <!-- ws:anim {src: img/particules-trois-ingredients.webm, chapters: img/particules-trois-ingredients.vtt} -->
 
 > 🧰 **`table.remove(liste, i)`** retire l'élément `i`. Pour retirer en parcourant, parcours à l'envers : `for i = #liste, 1, -1 do`.
@@ -151,21 +182,39 @@ Poussière, neige, flammes, explosion : un effet de particules. Ici, l'ennemi ex
 >
 > ![Pourquoi à l'envers : en avançant, on retire la carte 2, la carte 3 glisse à sa place et i passe à 3 : elle est sautée et reste dans la liste. À l'envers, ce qui glisse a déjà été vu : rien n'est sauté. Le -1 est le pas du for : i part de la fin et descend de 1.](img/outil-envers.webp)
 > <!-- ws:anim {src: img/outil-envers.webm, chapters: img/outil-envers.vtt} -->
+
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+>
+> ```lua
+> -- ✚ au démarrage : une liste de particules, vide
+> function TIC()
+>   -- ...
+>   -- ◀ collision ennemi / missile → une boucle insère 8 particules au point
+>   --   de contact, chacune avec une vitesse au hasard (vx, vy) et une vie
+>   -- ✚ une boucle à l'envers sur la liste : chaque particule avance de sa
+>   --   vitesse, sa vie baisse de 1 ; à 0, elle est retirée de la liste
+>   cls(0)
+>   -- on dessine
+>   -- ✚ une boucle sur la liste : chaque particule est dessinée (circ ou pix)
+> end
+> ```
+>
+> ![Si le missile touche l'ennemi, une boucle de 1 à 8 insère une particule au point de contact, avec une vitesse au hasard et une vie de 20. À chaque image, une boucle à l'envers sur la liste : la particule avance de sa vitesse et sa vie baisse de 1 ; à 0, elle est retirée de la liste. Après cls, chaque particule est dessinée.](img/aide-particules.png)
 <!-- /ws:toolbox -->
 
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** une liste de particules. À chaque collision, plusieurs naissent au point de contact, chacune avec sa vitesse et sa vie.
+**Ton objectif :** une liste de particules. À chaque collision, plusieurs sont créées au point de contact, chacune avec sa vitesse et sa vie.
 
-![Le missile touche l'ennemi : huit particules naissent au point d'impact, s'écartent, puis sont retirées.](img/particules-explosion.gif)
+![Le missile touche l'ennemi : huit particules sont créées au point d'impact, s'écartent, puis sont retirées.](img/particules-explosion.gif)
 
-**C'est réussi si :** l'explosion part du contact, et il ne reste rien une seconde plus tard.
+**C'est réussi si :** les particules apparaissent au point de contact, et la liste est vide une seconde plus tard.
 
 ### Son et musique
 <!-- ws: {type: exercise, id: fx-son} -->
 
-Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique de fond.
+Le jeu n'a pas encore de son. Un son au tir, un autre lors d'une collision, et une musique de fond.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -178,7 +227,7 @@ Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique d
 >
 > Doc TIC-80 (en anglais) : [`music`](https://github.com/nesbox/TIC-80/wiki/music), [l'éditeur de musique](https://github.com/nesbox/TIC-80/wiki/Music-Editor)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : la musique, une seule fois
@@ -201,7 +250,7 @@ Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique d
 
 **Ton objectif :** un son au départ du missile, un autre dans les deux collisions, et une boucle courte sur la piste 0, lancée au démarrage.
 
-**C'est réussi si :** chaque tir fait un bruit, chaque contact un autre, et la musique joue sans à-coups.
+**C'est réussi si :** chaque tir joue un son, chaque collision un autre, et la musique joue en boucle sans s'arrêter.
 
 ### Sol
 <!-- ws: {type: exercise, id: fx-bonus-sol} -->
@@ -213,7 +262,7 @@ Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique d
 >
 > Doc TIC-80 (en anglais) : [`map`](https://github.com/nesbox/TIC-80/wiki/map), [l'éditeur de carte](https://github.com/nesbox/TIC-80/wiki/Map-Editor)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : le décalage du sol, à 0
@@ -244,7 +293,7 @@ Un jeu muet paraît vide. Un bruit au tir, un autre au contact, et une musique d
 ### Score
 <!-- ws: {type: exercise, id: jeu-score} -->
 
-Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
+Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -266,7 +315,7 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 >
 > Doc Lua (en anglais) : [la concaténation](https://www.lua.org/manual/5.3/manual.html#3.4.6)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : le score, à 0
@@ -301,7 +350,7 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 >
 > Doc TIC-80 (en anglais) : [`rect`](https://github.com/nesbox/TIC-80/wiki/rect)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : les munitions (5), et un compteur de recharge à 0
@@ -324,7 +373,7 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 
 ![Z enfoncé : chaque tir retire une munition. À zéro, le bouton ne fait rien ; les munitions remontent avec le temps et le tir repart.](img/jeu-munitions.gif)
 
-**C'est réussi si :** à zéro, le bouton ne fait rien, puis refonctionne.
+**C'est réussi si :** à zéro munition, le bouton ne tire pas ; quand une munition revient, il tire de nouveau.
 
 ### Difficulté
 <!-- ws: {type: exercise, id: gameplay-difficulte} -->
@@ -332,7 +381,7 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : le temps de jeu, à 0
@@ -353,7 +402,7 @@ Toucher un ennemi doit se voir et se compter : un nombre à l'écran qui monte.
 
 ![Le temps passe et la vitesse des ennemis grandit : après une minute, ils traversent bien plus vite.](img/jeu-difficulte.gif)
 
-**C'est réussi si :** la partie est visiblement plus dure après une minute.
+**C'est réussi si :** après une minute, les ennemis vont nettement plus vite qu'au début.
 
 ## Les tables
 
@@ -363,7 +412,7 @@ Trois étapes d'aide : le joueur d'abord, puis le missile ou l'ennemi selon ce q
 <!-- ws: {type: exercise, id: refactor-joueur} -->
 <!-- étape de modelage : la forme de la table et des fonctions est donnée volontairement -->
 
-Les vagues, le boss, le double tir veulent plusieurs ennemis ou plusieurs missiles. Avant, chaque objet du jeu range ses valeurs et ses fonctions dans une table. Le jeu ne change pas : il se range.
+Les vagues, le boss et le double tir demandent plusieurs ennemis ou plusieurs missiles. Avant cela, chaque objet du jeu regroupe ses valeurs et ses fonctions dans une table. Le jeu reste le même ; seul le code est réorganisé.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -459,7 +508,7 @@ bullet = nouveau_missile(-10, -10)
 <!-- ws: {type: exercise, id: refactor-enemy, requires: [refactor-joueur]} -->
 <!-- étape de modelage : la forme de la fonction qui fabrique un ennemi est donnée volontairement -->
 
-Les vagues et le boss veulent plusieurs ennemis. Même méthode que le missile : une fonction fabrique un ennemi neuf à chaque appel. L'animation de la fabrique est dans « Tables : le missile ».
+Les vagues et le boss demandent plusieurs ennemis. Même méthode que le missile : une fonction fabrique un ennemi neuf à chaque appel. L'animation de la fabrique est dans « Tables : le missile ».
 
 ```lua
 function nouvel_ennemi(x, y)
@@ -496,12 +545,12 @@ enemy = nouvel_ennemi(240, 60)
 
 > 🧰 **`math.sin(t)`** renvoie un nombre entre -1 et 1 qui monte et descend quand `t` grandit. Multiplié, il devient une hauteur en pixels.
 >
-> ![math.sin, l'ombre d'un point qui tourne : elle monte et descend entre 1 et -1. L'ombre devient la hauteur de l'ennemi, qui avance et ondule. Le curseur amplitude règle la hauteur des vagues, le curseur vitesse les resserre. Amplitude 100 : la vague dépasse l'écran, l'ennemi sort par le haut et le bas.](img/outil-sinus.webp)
+> ![math.sin, la hauteur d'un point qui tourne : elle monte et descend entre 1 et -1. Cette hauteur devient celle de l'ennemi, qui avance et ondule. Le curseur amplitude règle la hauteur des vagues, le curseur vitesse les resserre. Amplitude 100 : la vague dépasse l'écran, l'ennemi sort par le haut et le bas.](img/outil-sinus.webp)
 > <!-- ws:anim {src: img/outil-sinus.webm, chapters: img/outil-sinus.vtt} -->
 >
 > Doc Lua (en anglais) : [`math.sin`](https://www.lua.org/manual/5.3/manual.html#pdf-math.sin)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : un compteur d'images t, et la hauteur de départ de l'ennemi
@@ -539,7 +588,7 @@ enemy = nouvel_ennemi(240, 60)
 >
 > Doc Lua (en anglais) : [`table.remove`](https://www.lua.org/manual/5.3/manual.html#pdf-table.remove)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ◀ au démarrage : enemy → une liste enemies, remplie par 3 appels à nouvel_ennemi
@@ -591,7 +640,7 @@ enemy = nouvel_ennemi(240, 60)
 > ![Le boss est un ennemi avec une case de plus dans sa table, vie, et une barre au-dessus de lui. Chaque missile qui le touche lui retire 1 : la barre baisse, le boss reste. À 0 seulement, le boss est retiré et le score monte de 500.](img/outil-boss.webp)
 > <!-- ws:anim {src: img/outil-boss.webm, chapters: img/outil-boss.vtt} -->
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : une table boss, avec x, y, vie et present = false
@@ -612,9 +661,9 @@ enemy = nouvel_ennemi(240, 60)
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** un ennemi plus gros, qui encaisse plusieurs missiles, et qui apparaît après 5 ennemis touchés.
+**Ton objectif :** un ennemi plus gros, qu'il faut toucher plusieurs fois, et qui apparaît après 5 ennemis touchés.
 
-**C'est réussi si :** on voit le boss encaisser, et sa destruction rapporte plus.
+**C'est réussi si :** la barre de vie du boss baisse à chaque missile, et le boss vaincu rapporte plus de points qu'un ennemi.
 
 ## Armes
 
@@ -628,7 +677,7 @@ enemy = nouvel_ennemi(240, 60)
 >
 > Doc TIC-80 (en anglais) : [`btnp`](https://github.com/nesbox/TIC-80/wiki/btnp)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ◀ au démarrage : la table bullet → une liste bullets, vide
@@ -645,7 +694,7 @@ enemy = nouvel_ennemi(240, 60)
 >
 > ![Quand Z vient d'être appuyé (btnp), deux missiles sont insérés dans la liste, en y moins 6 et en y plus 6. À chaque image, chaque missile avance ; sorti à droite ou s'il touche un ennemi, il est retiré de la liste.](img/aide-double.png)
 >
-> Avec `btn`, deux missiles seraient insérés à chaque image tant que Z est enfoncé : `btnp(4)` est vrai seulement à l'image de l'appui. Cette carte crée la liste des missiles : Triple tir et Tir plus rapide la réutilisent.
+> Avec `btn`, deux missiles seraient insérés à chaque image tant que Z est enfoncé : `btnp(4)` est vrai seulement à l'image de l'appui. Cette fonctionnalité crée la liste des missiles : Triple tir et Tir plus rapide la réutilisent.
 
 > 🧰 **Si tu as aussi fait Vagues** : il y a une liste de missiles ET une liste d'ennemis. La collision devient « chaque missile contre chaque ennemi » : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
 >
@@ -674,7 +723,7 @@ enemy = nouvel_ennemi(240, 60)
 <!-- ws:toolbox -->
 #### Boîte à outils
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > function TIC()
@@ -687,7 +736,7 @@ enemy = nouvel_ennemi(240, 60)
 >
 > ![Quand Z vient d'être appuyé, trois missiles sont insérés, avec une vitesse en y de moins 0,7, 0 et 0,7. À chaque image, chaque missile avance en x et en y ; sorti de l'écran, il est retiré de la liste.](img/aide-triple.png)
 
-> 🧰 **Si tu as aussi fait Vagues** : la collision est « chaque missile contre chaque ennemi », comme dans la carte Double tir : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
+> 🧰 **Si tu as aussi fait Vagues** : la collision est « chaque missile contre chaque ennemi », comme dans Double tir : une boucle sur les missiles, et dedans, une boucle sur les ennemis.
 <!-- /ws:toolbox -->
 
 #### Mise en application
@@ -707,10 +756,10 @@ enemy = nouvel_ennemi(240, 60)
 
 > 🧰 **Un temps de recharge** : un compteur d'images qui descend de 1 à chaque image ; on ne tire que quand il vaut 0, et un tir le remet au départ.
 >
-> ![Z reste enfoncé : un missile est tiré, puis la jauge de recharge se vide d'un cran par image ; tant qu'elle n'est pas vide, rien ne part. Le curseur recharge à 10 : les tirs sont plus serrés. À 0 : un missile à chaque image, un trait continu, trop facile.](img/outil-recharge.webp)
+> ![Z reste enfoncé : un missile est tiré, puis la jauge de recharge se vide d'un cran par image ; tant qu'elle n'est pas vide, rien ne part. Le curseur recharge à 10 : les tirs sont plus serrés. À 0 : un missile à chaque image, les missiles forment un trait continu.](img/outil-recharge.webp)
 > <!-- ws:anim {src: img/outil-recharge.webm, chapters: img/outil-recharge.vtt} -->
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : recharge = 0, et l'attente entre deux tirs (10 images par exemple)
@@ -741,10 +790,10 @@ enemy = nouvel_ennemi(240, 60)
 
 > 🧰 **Une vitesse qui se corrige** : à chaque image, on ajoute à la vitesse du missile une petite part de la direction vers l'ennemi.
 >
-> ![Au ralenti, à chaque image une petite correction orange tourne la flèche de vitesse du missile vers l'ennemi, qui monte et descend. À vitesse réelle, le missile vire et le suit. Correction 0 : il file tout droit et rate. Correction 1 : il tourne d'un coup, sans virage.](img/outil-homing.webp)
+> ![Au ralenti, à chaque image une petite correction orange tourne la flèche de vitesse du missile vers l'ennemi, qui monte et descend. À vitesse réelle, le missile vire et le suit. Correction 0 : il va tout droit et rate. Correction 1 : il tourne d'un coup, sans virage.](img/outil-homing.webp)
 > <!-- ws:anim {src: img/outil-homing.webm, chapters: img/outil-homing.vtt} -->
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : le missile a une vitesse en y, vy = 0
@@ -778,7 +827,7 @@ enemy = nouvel_ennemi(240, 60)
 >
 > Doc TIC-80 (en anglais) : [`line`](https://github.com/nesbox/TIC-80/wiki/line)
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > function TIC()
@@ -801,16 +850,16 @@ enemy = nouvel_ennemi(240, 60)
 #### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** bouton enfoncé, une ligne part du joueur vers la droite et touche tout ennemi qu'elle croise. Rien ne se déplace.
+**Ton objectif :** bouton enfoncé, une ligne part du joueur vers la droite et touche tout ennemi qu'elle croise. Aucun missile n'est tiré : le laser traverse immédiatement l'écran et touche les ennemis sur son chemin.
 
 ![Z enfoncé : une ligne part du joueur vers la droite et touche sans délai l'ennemi qu'elle croise.](img/armes-laser.gif)
 
-**C'est réussi si :** le laser se voit, et touche sans délai.
+**C'est réussi si :** la ligne est visible tant que Z est enfoncé, et l'ennemi qu'elle croise est touché à la même image.
 
 ### Changer d'arme
 <!-- ws: {type: exercise, id: gameplay-changer-arme} -->
 
-Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, `tir_laser()`… Cette carte les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
+Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, `tir_laser()`… Cette fonctionnalité les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -826,7 +875,7 @@ Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, 
 
 > 🧰 **Une variable qui dit quelle arme est active** : un nombre, 1 pour la première arme, 2 pour la deuxième. Au tir, un `if` par arme appelle la fonction de cette arme.
 
-> 🗺️ **Où et comment.** Une carte de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
+> 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
 > ```lua
 > -- ✚ au démarrage : arme = 1
@@ -853,6 +902,6 @@ Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, 
 
 ## Fin de l'atelier
 
-Tu décides quand cette partie est finie : valide cette étape quand tu as fait les cartes qui t'intéressaient.
+Tu décides quand cette partie est finie : valide cette étape quand tu as fait les fonctionnalités qui t'intéressaient.
 
 Merci d'avoir suivi l'atelier. Ton avis nous aide à l'améliorer pour les prochains.

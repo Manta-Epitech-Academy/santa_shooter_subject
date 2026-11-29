@@ -2,7 +2,7 @@
 
 Un joueur qui bouge et qui tire, des ennemis à toucher. Les étapes se font dans l'ordre : ses outils, un objectif, l'image à obtenir.
 
-# Intro
+# Démarrer
 
 ## Découvrir TIC-80
 <!-- ws: {type: exercise, id: intro-tic80, validation: quiz} -->
@@ -58,7 +58,7 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 - B. Redessiner le texte dans le studio
 - C. Attendre 60 images
 
-# Mouvement joueur
+# Le joueur
 
 ## Sprite
 <!-- ws: {type: exercise, id: mouvement-joueur-sprite} -->
@@ -115,7 +115,7 @@ Un sprite, c'est un dessin de 8 pixels sur 8. Le tien : le bonnet du Père Noël
 
 **C'est réussi si :** le bonnet est seul sur le fond, comme sur la deuxième image.
 
-## Input
+## Contrôles
 <!-- ws: {type: exercise, id: mouvement-joueur-input} -->
 
 Le bonnet s'affiche. Maintenant, il bouge avec les flèches.
@@ -214,12 +214,12 @@ Trop loin, le bonnet sort de l'écran. Il doit s'arrêter contre les bords.
 
 **C'est réussi si :** le bonnet reste entièrement visible, flèche enfoncée ou pas.
 
-# Bullet
+# Le missile
 
 ## Sprite
 <!-- ws: {type: exercise, id: bullet-sprite} -->
 
-Un joueur qui tire, c'est mieux. D'abord, le missile existe.
+Le joueur va tirer des missiles. D'abord, le missile s'affiche à l'écran.
 
 <!-- ws:toolbox -->
 ### Boîte à outils
@@ -238,7 +238,7 @@ Un joueur qui tire, c'est mieux. D'abord, le missile existe.
 
 **C'est réussi si :** missile et bonnet sont visibles en même temps.
 
-## Input
+## Tir
 <!-- ws: {type: exercise, id: bullet-input} -->
 
 Un appui sur le bouton de tir lance le missile tout droit, depuis le joueur.
@@ -277,10 +277,10 @@ Un appui sur le bouton de tir lance le missile tout droit, depuis le joueur.
 
 **C'est réussi si :** le missile part du bonnet et traverse l'écran sans dévier.
 
-## Logique additionnelle
+## Missile prêt à être tiré
 <!-- ws: {type: exercise, id: bullet-logique} -->
 
-Si tu martèles le bouton, le missile est replacé devant le joueur alors qu'il est déjà tiré. Et une fois sorti de l'écran, il n'est jamais remis prêt à être tiré.
+Si tu appuies plusieurs fois sur le bouton, le missile est replacé devant le joueur alors qu'il est déjà tiré. Et une fois sorti de l'écran, il n'est jamais remis prêt à être tiré.
 
 ![Le problème : à chaque appui sur le bouton de tir, le missile est replacé devant le joueur, même s'il est déjà tiré.](img/tir-spam-avant.gif)
 
@@ -326,7 +326,7 @@ Si tu martèles le bouton, le missile est replacé devant le joueur alors qu'il 
 
 **C'est réussi si :** jamais deux missiles en même temps, et toujours un tir possible après la sortie.
 
-# Enemy
+# L'ennemi
 
 ## Sprite
 <!-- ws: {type: exercise, id: enemy-sprite} -->
@@ -370,7 +370,7 @@ L'ennemi avance tout seul vers la gauche. Sorti à gauche, il est replacé à dr
 >
 > Doc Lua (en anglais) : [`math.random`](https://www.lua.org/manual/5.3/manual.html#pdf-math.random)
 
-> 🧰 **Une vitesse négative** va vers la gauche : le missile à `-2` de l'étape Bullet recule.
+> 🧰 **Une vitesse négative** va vers la gauche : le missile à `-2` de l'étape Le missile recule.
 >
 > ```lua
 > x = 100
@@ -392,7 +392,7 @@ L'ennemi avance tout seul vers la gauche. Sorti à gauche, il est replacé à dr
 
 # Collision
 
-## Enemy VS Player
+## Ennemi contre joueur
 <!-- ws: {type: exercise, id: collision-enemy-player} -->
 
 L'ennemi passe sur le bonnet sans que rien n'arrive. Quand ils se touchent, les deux sont replacés à leur position de départ.
@@ -425,10 +425,10 @@ L'ennemi passe sur le bonnet sans que rien n'arrive. Quand ils se touchent, les 
 
 **C'est réussi si :** le contact renvoie les deux sprites au départ, un passage à côté ne fait rien.
 
-## Enemy VS Bullet
+## Missile contre ennemi
 <!-- ws: {type: exercise, id: collision-enemy-bullet} -->
 
-Même méthode entre le missile et l'ennemi. Cette fois, c'est toi qui touches.
+Même méthode entre le missile et l'ennemi. Cette fois, c'est le missile qui touche l'ennemi.
 
 ### Mise en application
 <!-- ws:doit -->
@@ -442,7 +442,7 @@ Même méthode entre le missile et l'ennemi. Cette fois, c'est toi qui touches.
 ## Bonus : fonction check_collision
 <!-- ws: {type: exercise, id: collision-check-collision, optional: true} -->
 
-Tes deux tests font le même calcul avec des variables différentes. Un code écrit deux fois, c'est une fonction qui attend.
+Tes deux tests font le même calcul avec des variables différentes. Un calcul écrit deux fois s'écrit une seule fois, dans une fonction.
 
 <!-- ws:toolbox -->
 ### Boîte à outils
@@ -471,6 +471,6 @@ Tes deux tests font le même calcul avec des variables différentes. Un code éc
 
 ## Fin de la partie 1
 
-Ton jeu est jouable : le joueur bouge, il tire, les ennemis arrivent et tombent sous tes missiles.
+Ton jeu est jouable : le joueur bouge, il tire, les ennemis arrivent et les missiles les touchent.
 
-La suite est à toi : un menu de cartes, effets, score, ennemis, armes, dans l'ordre que tu veux.
+La suite est à toi : des fonctionnalités supplémentaires, effets, score, ennemis, armes, dans l'ordre que tu veux.

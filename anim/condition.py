@@ -51,9 +51,9 @@ class LaCondition(Scene):
         self.play(x.animate.set_value(110), run_time=1.6, rate_func=linear)
         self.wait(0.6)
 
-        self.next_section("relâchée : faux, le bonnet s'arrête")
+        self.next_section("relâchée : faux, le bonnet ne bouge plus")
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("relâchée : faux, le bonnet s'arrête aussitôt")
+        p = phrase("relâchée : faux, le bonnet ne bouge plus")
         self.play(FadeIn(p), Transform(touche, manette("→", False, taille=0.9).move_to(touche)), run_time=0.3)
         allumer(False); self.wait(1.2)
 

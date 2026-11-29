@@ -45,8 +45,8 @@ class LaParallaxe(Scene):
         reg = Reglage("coefficient", 0, 1, 0, CHANGE, decimales=1).placer(RIGHT * 3.3 + DOWN * 2.4)
         self.add(t1, t2, reg)
 
-        self.next_section("coefficient 0 : les deux ciels sont plats")
-        p = phrase("coefficient 0 : les deux ciels sont plats, comme un dessin")
+        self.next_section("coefficient 0 : toutes à la même vitesse")
+        p = phrase("coefficient 0 : toutes les étoiles vont à la même vitesse, pas de profondeur")
         self.play(FadeIn(p), run_time=0.4); self.wait(3.0)
 
         self.next_section("coefficient 1 : les grosses étoiles vont plus vite")

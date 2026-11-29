@@ -1,7 +1,7 @@
 # Partie 1, boîte à outils « Une fonction » : une machine à hublot sur un
 # tapis. 4 entre, l'engrenage « * 2 » tourne, 8 sort et s'affiche sur l'écran
 # du jeu. 10 entre, 20 sort : le même calcul. Puis la machine s'appelle
-# check_collision : deux sprites entrent, une lampe verte s'allume.
+# check_collision : deux sprites entrent, le point passe au vert, la fonction renvoie true.
 #
 #   capture.py anim anim/fonction.py LaFonction -o img/outil-fonction.webp --fps 30
 from manim import *
@@ -75,9 +75,9 @@ class LaFonction(Scene):
         appel(10, False)
         self.wait(0.5)
 
-        self.next_section("dans le jeu : check_collision allume une lampe")
+        self.next_section("dans le jeu : check_collision renvoie true ou false")
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("check_collision : deux sprites entrent, la lampe répond true ou false")
+        p = phrase("check_collision : deux sprites entrent, la fonction renvoie true ou false")
         nom2 = code("check_collision", 24, ALERTE).move_to(nom)
         lampe = Dot(radius=0.2, color=GRIS).move_to(machine.get_corner(UR) + LEFT * 0.35 + DOWN * 0.3)
         self.play(FadeIn(p), FadeTransform(nom, nom2), FadeTransform(fois, code("?", 22, ALERTE).move_to(fois)), FadeIn(lampe), run_time=0.6)

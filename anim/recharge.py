@@ -74,11 +74,11 @@ class LaRecharge(Scene):
 
         self.next_section("recharge 0 : un missile à chaque image")
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("recharge 0 : un missile à chaque image, un trait continu, trop facile", FAUX)
+        p = phrase("recharge 0 : un missile à chaque image, les missiles forment un trait continu", FAUX)
         self.play(FadeIn(p), recharge.animate.set_value(0), reg.t.animate.set_value(0), run_time=0.6)
         self.wait(3.0)
         self.play(FadeOut(p), recharge.animate.set_value(15), reg.t.animate.set_value(15), run_time=0.6)
-        p = phrase("à toi de régler l'attente qui rend le jeu agréable")
+        p = phrase("un seul nombre règle la cadence de tir : ajuste-le pour que le jeu ne soit ni trop facile, ni trop dur")
         self.play(FadeIn(p), run_time=0.3)
         self.wait(2.0)
         appui.set_value(0)

@@ -1,5 +1,5 @@
 # Partie 2, carte « Sinusoïde » : math.sin, une valeur qui oscille entre -1 et 1.
-# Une roue tourne, l'ombre de son point monte et descend : c'est math.sin. L'ombre
+# Une roue tourne, la hauteur de son point monte et descend : c'est math.sin. Cette hauteur
 # se colle à l'ennemi qui avance, sa trajectoire dessine la vague. Deux curseurs,
 # amplitude et vitesse ; puis une amplitude trop grande : l'ennemi sort de l'écran.
 # La ligne de l'élève n'est jamais écrite : on nomme l'outil et ses réglages.
@@ -52,15 +52,15 @@ class LaSinusoide(Scene):
         milieu = DashedLine(ecran.pos(0, BASE + 8), ecran.pos(W, BASE + 8), stroke_color=GRIS, stroke_width=1.5)
 
         self.add(horloge)
-        self.next_section("math.sin : l'ombre d'un point qui tourne")
-        p = phrase("math.sin : un point tourne, son ombre monte et descend, entre 1 et -1")
+        self.next_section("math.sin : la hauteur d'un point qui tourne")
+        p = phrase("math.sin : un point tourne, sa hauteur monte et descend, entre 1 et -1")
         self.play(Create(roue), Create(axe), FadeIn(bornes), Write(nom), FadeIn(point), FadeIn(rayon), FadeIn(ombre), FadeIn(trait), FadeIn(valeur), FadeIn(p), run_time=1.0)
         tourne.set_value(1)
         self.wait(4.0)
 
-        self.next_section("l'ombre devient la hauteur de l'ennemi")
+        self.next_section("la hauteur du point devient celle de l'ennemi")
         self.play(FadeOut(p), run_time=0.2)
-        p = phrase("la hauteur de l'ennemi suit l'ombre : il avance et ondule")
+        p = phrase("la hauteur de l'ennemi suit celle du point : il avance et ondule")
         reg_a = Reglage("amplitude", 0, 100, 0, CHANGE).placer(RIGHT * 0.4 + DOWN * 2.3)
         reg_v = Reglage("vitesse", 0, 0.2, 0.05, LU, decimales=2).placer(RIGHT * 4.0 + DOWN * 2.3)
         self.play(FadeIn(ecran.cadre), FadeIn(milieu), FadeIn(ennemi), FadeIn(p), FadeIn(reg_a), FadeIn(reg_v), run_time=0.6)
@@ -91,6 +91,6 @@ class LaSinusoide(Scene):
         self.play(FadeIn(p), amp.animate.set_value(100), reg_a.t.animate.set_value(100), vit.animate.set_value(0.08), reg_v.t.animate.set_value(0.08), run_time=1.2)
         self.wait(3.0)
         self.play(FadeOut(p), amp.animate.set_value(35), reg_a.t.animate.set_value(35), run_time=1.0)
-        p = phrase("deux réglages : à toi de trouver ceux qui rendent l'ennemi dur à toucher")
+        p = phrase("deux réglages : la hauteur des vagues et leur écartement")
         self.play(FadeIn(p), run_time=0.3)
         self.wait(2.5)
