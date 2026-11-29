@@ -1,6 +1,6 @@
 # Le jeu de base
 
-Un joueur qui bouge, qui tire, des ennemis, un score. Les étapes se font dans l'ordre : ses outils, un objectif, l'image à obtenir.
+Un joueur qui bouge et qui tire, des ennemis à toucher. Les étapes se font dans l'ordre : ses outils, un objectif, l'image à obtenir.
 
 # Intro
 
