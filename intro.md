@@ -13,7 +13,7 @@ Dans un quart d'heure, ton Père Noël bouge déjà. À la fin, le jeu a ton cie
 1. **Le jeu de base.** Un joueur qui bouge et qui tire, des ennemis à toucher. Les étapes se suivent.
 2. **Ton jeu, à toi.** Un menu de cartes dans l'ordre que tu veux : ciel étoilé, particules, son, score, nouveaux ennemis, nouvelles armes. Certaines cartes en attendent une autre.
 
-La partie 2 s'ouvre quand la partie 1 est validée.
+Les cartes de la partie 2 se valident une fois la partie 1 terminée.
 
 ## Comment ça marche
 
