@@ -1,6 +1,6 @@
 # Partie 1, boîte à outils « math.random » : une roue de loterie, chiffres
 # droits. math.random(1, 6) : trois tours, trois nombres. Puis la roue graduée
-# de 0 à 136, avec un repère net entre 136 et 0 : elle tombe sur 101, le 101
+# de 0 à 128, avec un repère net entre 128 et 0 : elle tombe sur 101, le 101
 # devient le y de l'ennemi (son x est affiché aussi), et l'ennemi avance vers
 # la gauche : x baisse, y reste 101.
 #
@@ -103,22 +103,22 @@ class LeHasard(Scene):
         p = phrase("trois appels, trois nombres : un nouveau à chaque appel")
         self.play(FadeIn(p), run_time=0.3); self.wait(1.0)
 
-        # 2. La roue de 0 à 136 : elle tombe sur 101.
-        self.next_section("math.random(0, 136) : la roue tombe sur 101")
+        # 2. La roue de 0 à 128 : elle tombe sur 101.
+        self.next_section("math.random(0, 128) : la roue tombe sur 101")
         self.play(FadeOut(p), FadeOut(bande), FadeOut(roue.tout()), run_time=0.4)
-        l2 = code("math.random(0, 136)", 32).move_to(UP * 3.0)
+        l2 = code("math.random(0, 128)", 32).move_to(UP * 3.0)
         self.play(FadeTransform(ligne, l2), run_time=0.5)
-        grad = [str(k * 136 // 16) if k % 2 == 0 else "" for k in range(16)]
+        grad = [str(k * 128 // 16) if k % 2 == 0 else "" for k in range(16)]
         roue2 = Roue(LEFT * 2.6 + DOWN * 0.3, 2.5, grad, [BLEU if k % 2 == 0 else "#29366f" for k in range(16)], taille_texte=22)
-        # Le repère entre 136 et 0 : un trait blanc épais sur le rayon de départ, avec « 136 | 0 ».
+        # Le repère entre 128 et 0 : un trait blanc épais sur le rayon de départ, avec « 128 | 0 ».
         repere = Line(roue2.centre, roue2.centre + RIGHT * roue2.rayon, stroke_color=BLANC, stroke_width=6)
-        rep_t = code("136 | 0", 20, BLANC).next_to(roue2.centre + RIGHT * roue2.rayon * 0.5, DOWN, buff=0.08)
+        rep_t = code("128 | 0", 20, BLANC).next_to(roue2.centre + RIGHT * roue2.rayon * 0.5, DOWN, buff=0.08)
         roue2.disque.add(repere, rep_t)
-        p = phrase("de 0 à 136 : la roue tombe sur 101")
+        p = phrase("de 0 à 128 : la roue tombe sur 101")
         self.play(FadeIn(roue2.tout()), FadeIn(p), run_time=0.5)
         s = surligne(l2, LU)
         self.play(Create(s), run_time=0.15)
-        roue2.tourner(self, int(101 * 16 / 137), tours=2, run_time=1.8)
+        roue2.tourner(self, int(101 * 16 / 129), tours=2, run_time=1.8)
         confettis(self, roue2.centre + RIGHT * roue2.rayon)
         carte = carte_resultat("101", RIGHT * 3.4 + UP * 1.4)
         self.play(FadeIn(carte, scale=0.6), FadeOut(s), run_time=0.3); self.wait(1.0)

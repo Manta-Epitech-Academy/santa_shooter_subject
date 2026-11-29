@@ -47,21 +47,22 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 **C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux deux questions.
 
 <!-- ws: {type: quiz, id: intro-tic80-1, title: "La boucle de jeu", kind: single} -->
-> Combien de fois par seconde TIC-80 appelle-t-il ta fonction `TIC` ?
-- A. Une fois, au lancement
-- B. 60 fois
-- C. À chaque appui sur une touche
+> Dans `function TIC()`, la première ligne est `x = 0` et la suivante `x = x + 1`. Le bonnet est dessiné en `x`. Que fait-il ?
+- A. Il avance d'un pixel à chaque image
+- B. Il reste au même endroit
+- C. Il sort de l'écran tout de suite
 
-<!-- ws: {type: quiz, id: intro-tic80-2, title: "Lancer le jeu", kind: single} -->
-> Dans la console, quelle commande lance le jeu ?
-- A. `run`
-- B. `studio`
-- C. `start`
+<!-- ws: {type: quiz, id: intro-tic80-2, title: "Changer le code", kind: single} -->
+> Tu as remplacé « HELLO WORLD! » par ton prénom dans l'éditeur, mais le jeu affiche toujours HELLO WORLD!. Que manque-t-il ?
+- A. Arrêter le jeu avec Échap, puis le relancer avec `run`
+- B. Redessiner le texte dans le studio
+- C. Attendre 60 images
 
 # Mouvement joueur
 
 ## Sprite
 <!-- ws: {type: exercise, id: mouvement-joueur-sprite} -->
+<!-- étape de modelage : le squelette et la ligne spr sont donnés volontairement -->
 
 Un sprite, c'est un dessin de 8 pixels sur 8. Le tien : le bonnet du Père Noël.
 
@@ -74,30 +75,39 @@ Un sprite, c'est un dessin de 8 pixels sur 8. Le tien : le bonnet du Père Noël
 >
 > ![On choisit la case #0, puis on dessine le sprite pixel par pixel : d'abord le blanc, ensuite le rouge.](img/sprite-dessin.gif)
 
-> 🧰 **`spr(id, x, y)`** dessine le sprite `id` à la position `x`, `y`. Toujours après `cls`, qui efface l'écran.
+> 🧰 **L'écran** fait 240 pixels sur 136. Le point (0, 0) est en haut à gauche.
+>
+> ![L'écran de TIC-80. Le point 0 est en haut à gauche. X augmente vers la droite, Y augmente vers le bas. Les pointillés montrent la position X et la position Y du joueur.](img/ecran-axes.png)
+
+> 🧰 **Un programme TIC-80** a trois zones. Efface le code du jeu d'exemple et pars de ce squelette :
 >
 > ```lua
-> spr(17, 20, 100)   -- le sprite 17, en x = 20 et y = 100
-> spr(17, 60, 100)   -- le même, 40 pixels plus à droite
+> -- au démarrage : les variables, écrites une seule fois
+>
+> function TIC()
+>   -- mettre à jour : ce qui change à chaque image
+>   cls(0)
+>   -- dessiner : spr, print, après cls
+> end
 > ```
+>
+> Toutes les étapes suivantes ajoutent du code dans l'une de ces trois zones.
+
+> 🧰 **`spr(id, x, y, transparence)`** dessine le sprite de la case `id` à la position `x`, `y`. Le 4ᵉ paramètre est la couleur à rendre invisible : 0, le noir.
+>
+> ```lua
+> spr(0, 20, 100, 0)   -- le sprite de la case 0, en x = 20 et y = 100, sans le noir
+> ```
+>
+> ![Dans la palette, la couleur encadrée est le noir, la couleur numéro 0. C'est elle qui devient transparente.](img/sprite-palette-transparence.png)
 >
 > Doc TIC-80 (en anglais) : [`spr`](https://github.com/nesbox/TIC-80/wiki/spr#parameters), [`cls`](https://github.com/nesbox/TIC-80/wiki/cls#description)
-
-> 🧰 **La transparence** : un 4ᵉ paramètre à `spr`, le numéro de la couleur à rendre invisible. La palette va de 0 (en haut à gauche) à 15.
->
-> ```lua
-> spr(17, 20, 100, 1)   -- la couleur 1 disparaît
-> ```
->
-> ![Dans la palette, la couleur encadrée est le noir, la couleur numéro 0. C'est elle qui doit devenir transparente.](img/sprite-palette-transparence.png)
->
-> Doc TIC-80 (en anglais) : [`colorkey`](https://github.com/nesbox/TIC-80/wiki/spr#parameters)
 <!-- /ws:toolbox -->
 
 ### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** ton bonnet dans le jeu, sans le carré noir autour.
+**Ton objectif :** le squelette à la place du jeu d'exemple, et ton bonnet dans le jeu, sans le carré noir autour.
 
 ![Le sprite du joueur dans le jeu (agrandi à droite). Les pixels noirs autour du bonnet sont encore visibles.](img/sprite-ecran-sans-transparence.png)
 
@@ -185,9 +195,7 @@ Trop loin, le bonnet sort de l'écran. Il doit s'arrêter contre les bords.
 <!-- ws:toolbox -->
 ### Boîte à outils
 
-> 🧰 **L'écran** fait 240 pixels sur 136. Le point (0, 0) est en haut à gauche.
->
-> ![L'écran de TIC-80. Le point 0 est en haut à gauche. X augmente vers la droite, Y augmente vers le bas. Les pointillés montrent la position X et la position Y du joueur.](img/ecran-axes.png)
+> 🧰 **L'écran**, rappel : (0, 0) en haut à gauche, x augmente vers la droite, y augmente vers le bas. Voir l'étape Sprite.
 
 > 🧰 **Les quatre bords** : `x` et `y` sont le coin en haut à gauche d'un sprite de 8 pixels.
 >
@@ -357,7 +365,7 @@ L'ennemi avance tout seul vers la gauche. Sorti à gauche, il est replacé à dr
 > print(de)   --> 4 (ou 1, 2, 3, 5, 6 : comme un dé)
 > ```
 >
-> ![math.random(1, 6) : une roue de loterie, trois tours, trois nombres : 4, 1, 6. Puis math.random(0, 136), une roue graduée de 0 à 136 avec un repère entre 136 et 0 : elle tombe sur 101. 101 devient enemy y, puis ey, en vert comme l'ennemi : sa hauteur. enemy x, ex, vaut 232. L'ennemi avance vers la gauche : ex baisse, ey reste 101.](img/outil-random.webp)
+> ![math.random(1, 6) : une roue de loterie, trois tours, trois nombres : 4, 1, 6. Puis math.random(0, 128), une roue graduée de 0 à 128 avec un repère entre 128 et 0 : elle tombe sur 101. 101 devient enemy y, puis ey, en vert comme l'ennemi : sa hauteur. enemy x, ex, vaut 232. L'ennemi avance vers la gauche : ex baisse, ey reste 101.](img/outil-random.webp)
 > <!-- ws:anim {src: img/outil-random.webm, chapters: img/outil-random.vtt} -->
 >
 > Doc Lua (en anglais) : [`math.random`](https://www.lua.org/manual/5.3/manual.html#pdf-math.random)
@@ -374,13 +382,13 @@ L'ennemi avance tout seul vers la gauche. Sorti à gauche, il est replacé à dr
 ### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** <var class="ennemi">ex</var>, <var class="ennemi">ey</var>, <var class="ennemi">vex</var>, <var class="ennemi">vey</var>. Il commence un peu à droite de l'écran, à un <var class="ennemi">ey</var> aléatoire, et y est replacé quand il sort à gauche.
+**Ton objectif :** <var class="ennemi">ex</var>, <var class="ennemi">ey</var>, <var class="ennemi">vex</var>. Il commence un peu à droite de l'écran, à un <var class="ennemi">ey</var> aléatoire, et y est replacé quand il sort à gauche.
 
-🔤 <var class="ennemi">ex</var>, <var class="ennemi">ey</var> : variables qui représentent la position de l'ennemi. <var class="ennemi">vex</var>, <var class="ennemi">vey</var> : sa vitesse en x et en y.
+🔤 <var class="ennemi">ex</var>, <var class="ennemi">ey</var> : variables qui représentent la position de l'ennemi. <var class="ennemi">vex</var> : sa vitesse en x (horizontale).
 
 ![L'ennemi traverse l'écran de droite à gauche. À chaque nouveau passage, sa hauteur est choisie au hasard.](img/ennemi-mouvement.gif)
 
-**C'est réussi si :** après chaque sortie, l'ennemi est replacé à droite, jamais à la même hauteur.
+**C'est réussi si :** après chaque sortie, l'ennemi est replacé à droite, à une hauteur tirée au hasard.
 
 # Collision
 
