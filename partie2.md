@@ -445,6 +445,35 @@ La même forme, pour l'ennemi. C'est elle que les nouveaux ennemis attendent. Le
 
 **C'est réussi si :** le laser se voit, et touche sans délai.
 
+### Changer d'arme
+<!-- ws: {type: exercise, id: gameplay-changer-arme} -->
+
+Chaque arme que tu as codée existe seule, dans sa propre carte. Cette carte les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
+
+<!-- ws:toolbox -->
+#### Boîte à outils
+
+> 🧰 **`btnp(numéro)`** est vrai seulement à l'image où le bouton vient d'être appuyé. Avec `btn`, l'arme changerait à chaque image tant que le bouton est enfoncé.
+>
+> | numéro | touche |
+> |---|---|
+> | 4 | Z, le tir |
+> | 5 | X |
+>
+> Doc TIC-80 (en anglais) : [`btnp`](https://github.com/nesbox/TIC-80/wiki/btnp)
+
+> 🧰 **Une variable qui dit quelle arme est active** : un nombre, 1 pour la première arme, 2 pour la deuxième. Au tir, un `if` par arme choisit le code de tir à exécuter.
+<!-- /ws:toolbox -->
+
+#### Mise en application
+<!-- ws:doit -->
+
+**Ton objectif :** X fait passer à l'arme suivante, et après la dernière, revient à la première. Z tire avec l'arme active. Le nom de l'arme active est affiché à l'écran.
+
+![X change l'arme : SIMPLE, DOUBLE, puis LASER, et Z tire avec l'arme affichée en haut à gauche.](img/armes-changer.gif)
+
+**C'est réussi si :** chaque appui sur X change le nom affiché, et Z tire avec l'arme affichée.
+
 ## Fin de l'atelier
 
 Tu décides quand cette partie est finie : valide cette étape quand tu as fait les cartes qui t'intéressaient.
