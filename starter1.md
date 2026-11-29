@@ -7,7 +7,7 @@ Un joueur qui bouge, qui tire, des ennemis, un score. Les étapes se font dans l
 ## Découvrir TIC-80
 <!-- ws: {type: exercise, id: intro-tic80, validation: quiz} -->
 
-TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une manette, et un éditeur pour écrire le jeu en Lua. Dans cette étape, tu lances un jeu, tu changes une ligne de son code, et tu réponds à trois questions.
+TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une manette, et un éditeur pour écrire le jeu en Lua. Dans cette étape, tu lances un jeu, tu changes une ligne de son code, et tu réponds à deux questions.
 
 <!-- ws:toolbox -->
 ### Boîte à outils
@@ -24,8 +24,6 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 > | `studio` | ouvre les éditeurs : sprites, carte, sons, musique |
 > | <kbd>Échap</kbd> | arrête le jeu et revient à la console |
 
-> 🧰 **Le terminal Lua**, sous l'éditeur, exécute une ligne de Lua et affiche le résultat, sans toucher à ton jeu. C'est là que tu essaies les exemples des boîtes à outils.
-
 > 🧰 **Un jeu, c'est une boucle.** TIC-80 appelle ta fonction `TIC` 60 fois par seconde : à chaque appel, le jeu change ses nombres, efface l'écran, puis dessine.
 >
 > ![La boucle de jeu, x en rouge comme le bonnet. x = 0 s'exécute une fois. Puis TIC tourne : x = 0 + 1 donne x = 1, cls vide l'écran, spr dessine le bonnet à la position x. Tour après tour, de plus en plus vite : le bonnet avance d'un pixel par image.](img/intro-boucle.webp)
@@ -35,7 +33,7 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 ### Mise en application
 <!-- ws:doit -->
 
-**Ton objectif :** lancer le jeu d'exemple, changer son texte, et essayer une ligne dans le terminal Lua.
+**Ton objectif :** lancer le jeu d'exemple, puis changer son texte.
 
 1. Clique sur **Ouvrir TIC-80** : la fenêtre s'ouvre à côté des instructions.
    <!-- ws:cue runtime -->
@@ -45,9 +43,8 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 
 3. Appuie sur <kbd>Échap</kbd> : le jeu s'arrête, la console revient.
 4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par ton prénom, en majuscules. Relance avec `run` : ton prénom s'affiche.
-5. Dans le terminal Lua, tape `1 + 1` puis Entrée : Lua répond `2`.
 
-**C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux trois questions.
+**C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux deux questions.
 
 <!-- ws: {type: quiz, id: intro-tic80-1, title: "La boucle de jeu", kind: single} -->
 > Combien de fois par seconde TIC-80 appelle-t-il ta fonction `TIC` ?
@@ -60,12 +57,6 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 - A. `run`
 - B. `studio`
 - C. `start`
-
-<!-- ws: {type: quiz, id: intro-tic80-3, title: "Essayer une ligne de Lua", kind: single} -->
-> Où tapes-tu une ligne de Lua pour l'essayer sans changer ton jeu ?
-- A. Dans l'éditeur de sprites
-- B. Dans le terminal Lua, sous l'éditeur
-- C. Dans la console du jeu
 
 # Mouvement joueur
 
