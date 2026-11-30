@@ -6,7 +6,7 @@ Ton jeu fonctionne. Dans cette partie, tu choisis les fonctionnalités suppléme
 ## Effets
 
 ### Ciel étoilé
-<!-- ws: {type: exercise, id: fx-ciel-etoile} -->
+<!-- ws: {type: exercise, id: fx-ciel-etoile, points: 400} -->
 
 Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semble avancer.
 
@@ -89,7 +89,7 @@ Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semb
 **C'est réussi si :** il y a toujours des étoiles à l'écran, et elles n'ont pas toutes la même taille.
 
 ### Parallaxe
-<!-- ws: {type: exercise, id: fx-parallaxe, requires: [fx-ciel-etoile]} -->
+<!-- ws: {type: exercise, id: fx-parallaxe, requires: [fx-ciel-etoile], points: 150} -->
 
 Une grosse étoile paraît proche, une petite paraît loin. Si les grosses vont plus vite que les petites, le ciel semble avoir de la profondeur.
 
@@ -126,7 +126,7 @@ Une grosse étoile paraît proche, une petite paraît loin. Si les grosses vont 
 **C'est réussi si :** les étoiles de tailles différentes défilent à des vitesses différentes.
 
 ### Vitesse du vaisseau
-<!-- ws: {type: exercise, id: fx-bonus-vitesse, requires: [fx-parallaxe]} -->
+<!-- ws: {type: exercise, id: fx-bonus-vitesse, requires: [fx-parallaxe], points: 250} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -166,7 +166,7 @@ Une grosse étoile paraît proche, une petite paraît loin. Si les grosses vont 
 **C'est réussi si :** les étoiles défilent plus vite quand le joueur avance, plus lentement quand il recule, et jamais à vitesse 0.
 
 ### Particules
-<!-- ws: {type: exercise, id: fx-particules} -->
+<!-- ws: {type: exercise, id: fx-particules, points: 450} -->
 
 Un effet de particules : beaucoup de petits points, chacun avec sa vitesse et sa durée. Ici, l'ennemi touché explose en particules.
 
@@ -220,7 +220,7 @@ Un effet de particules : beaucoup de petits points, chacun avec sa vitesse et sa
 **C'est réussi si :** les particules apparaissent au point de contact, et la liste est vide une seconde plus tard.
 
 ### Son et musique
-<!-- ws: {type: exercise, id: fx-son} -->
+<!-- ws: {type: exercise, id: fx-son, points: 300} -->
 
 Le jeu n'a pas encore de son. Un son au tir, un autre lors d'une collision, et une musique de fond.
 
@@ -261,7 +261,7 @@ Le jeu n'a pas encore de son. Un son au tir, un autre lors d'une collision, et u
 **C'est réussi si :** chaque tir joue un son, chaque collision un autre, et la musique joue en boucle sans s'arrêter.
 
 ### Sol
-<!-- ws: {type: exercise, id: fx-bonus-sol} -->
+<!-- ws: {type: exercise, id: fx-bonus-sol, points: 300} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -302,7 +302,7 @@ Le jeu n'a pas encore de son. Un son au tir, un autre lors d'une collision, et u
 ## Jeu
 
 ### Score
-<!-- ws: {type: exercise, id: jeu-score} -->
+<!-- ws: {type: exercise, id: jeu-score, points: 150} -->
 
 Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 
@@ -355,7 +355,7 @@ Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 **C'est réussi si :** le score monte à chaque ennemi touché, pas quand le missile le rate.
 
 ### Munitions
-<!-- ws: {type: exercise, id: gameplay-munitions} -->
+<!-- ws: {type: exercise, id: gameplay-munitions, points: 300} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -393,7 +393,7 @@ Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 **C'est réussi si :** à zéro munition, le bouton ne tire pas ; quand une munition revient, il tire de nouveau.
 
 ### Difficulté
-<!-- ws: {type: exercise, id: gameplay-difficulte} -->
+<!-- ws: {type: exercise, id: gameplay-difficulte, points: 200} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -426,7 +426,7 @@ Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 Trois étapes d'aide : le joueur d'abord, puis le missile ou l'ennemi selon ce que tu veux construire.
 
 ### Tables : le joueur
-<!-- ws: {type: exercise, id: refactor-joueur} -->
+<!-- ws: {type: exercise, id: refactor-joueur, points: 300} -->
 <!-- étape de modelage : la forme de la table et des fonctions est donnée volontairement -->
 
 Les vagues, le boss et le double tir demandent plusieurs ennemis ou plusieurs missiles. Avant cela, chaque objet du jeu regroupe ses valeurs et ses fonctions dans une table. Le jeu reste le même ; seul le code est réorganisé.
@@ -478,7 +478,7 @@ end
 **C'est réussi si :** le bonnet bouge et s'arrête aux bords exactement comme avant.
 
 ### Tables : le missile
-<!-- ws: {type: exercise, id: refactor-bullet, requires: [refactor-joueur]} -->
+<!-- ws: {type: exercise, id: refactor-bullet, requires: [refactor-joueur], points: 300} -->
 <!-- étape de modelage : la forme de la fonction qui fabrique un missile est donnée volontairement -->
 
 Les armes tirent plusieurs missiles à la fois. Une seule table `bullet` ne suffit pas : il faut pouvoir en fabriquer autant qu'on veut. Une fonction le fait : à chaque appel, elle crée une nouvelle table, avec ses propres nombres et ses fonctions, et la renvoie.
@@ -522,7 +522,7 @@ bullet = nouveau_missile(-10, -10)
 **C'est réussi si :** plus de <var class="missile">mx</var>, <var class="missile">my</var>, <var class="missile">vmx</var>, et le tir marche comme avant.
 
 ### Tables : l'ennemi
-<!-- ws: {type: exercise, id: refactor-enemy, requires: [refactor-joueur]} -->
+<!-- ws: {type: exercise, id: refactor-enemy, requires: [refactor-joueur], points: 200} -->
 <!-- étape de modelage : la forme de la fonction qui fabrique un ennemi est donnée volontairement -->
 
 Les vagues et le boss demandent plusieurs ennemis. Même méthode que le missile : une fonction fabrique un ennemi neuf à chaque appel. L'animation de la fabrique est dans « Tables : le missile ».
@@ -555,7 +555,7 @@ enemy = nouvel_ennemi(240, 60)
 ## Ennemis
 
 ### Sinusoïde
-<!-- ws: {type: exercise, id: gameplay-sinusoide} -->
+<!-- ws: {type: exercise, id: gameplay-sinusoide, points: 300} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -593,7 +593,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** des vagues régulières, sans jamais sortir par le haut ou le bas.
 
 ### Vagues
-<!-- ws: {type: exercise, id: gameplay-vagues, requires: [refactor-enemy]} -->
+<!-- ws: {type: exercise, id: gameplay-vagues, requires: [refactor-enemy], points: 500} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -643,7 +643,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** les collisions marchent avec chaque ennemi de la vague.
 
 ### Boss
-<!-- ws: {type: exercise, id: gameplay-boss, requires: [refactor-enemy]} -->
+<!-- ws: {type: exercise, id: gameplay-boss, requires: [refactor-enemy], points: 450} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -688,7 +688,7 @@ enemy = nouvel_ennemi(240, 60)
 ## Armes
 
 ### Double tir
-<!-- ws: {type: exercise, id: gameplay-double-tir, requires: [refactor-bullet]} -->
+<!-- ws: {type: exercise, id: gameplay-double-tir, requires: [refactor-bullet], points: 400} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -741,7 +741,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** chaque missile touche séparément.
 
 ### Triple tir
-<!-- ws: {type: exercise, id: gameplay-triple-tir, requires: [gameplay-double-tir]} -->
+<!-- ws: {type: exercise, id: gameplay-triple-tir, requires: [gameplay-double-tir], points: 200} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -772,7 +772,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** les trois missiles s'écartent en avançant.
 
 ### Tir plus rapide
-<!-- ws: {type: exercise, id: gameplay-tir-rapide, requires: [gameplay-double-tir]} -->
+<!-- ws: {type: exercise, id: gameplay-tir-rapide, requires: [gameplay-double-tir], points: 200} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -806,7 +806,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** un seul nombre change la cadence.
 
 ### Homing missile
-<!-- ws: {type: exercise, id: gameplay-homing-missile, requires: [refactor-bullet]} -->
+<!-- ws: {type: exercise, id: gameplay-homing-missile, requires: [refactor-bullet], points: 300} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -841,7 +841,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** le missile tourne pour suivre un ennemi qui change de hauteur.
 
 ### Laser
-<!-- ws: {type: exercise, id: gameplay-laser} -->
+<!-- ws: {type: exercise, id: gameplay-laser, points: 250} -->
 
 <!-- ws:toolbox -->
 #### Boîte à outils
@@ -883,7 +883,7 @@ enemy = nouvel_ennemi(240, 60)
 **C'est réussi si :** la ligne est visible tant que Z est enfoncé, et l'ennemi qu'elle croise est touché à la même image.
 
 ### Changer d'arme
-<!-- ws: {type: exercise, id: gameplay-changer-arme} -->
+<!-- ws: {type: exercise, id: gameplay-changer-arme, points: 250} -->
 
 Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, `tir_laser()`… Cette fonctionnalité les réunit : un bouton fait passer d'une arme à l'autre. Fais-la quand tu as codé au moins deux armes.
 
