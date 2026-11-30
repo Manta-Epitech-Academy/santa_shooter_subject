@@ -18,7 +18,7 @@ def carte(nom, x, y, centre):
 
 class LaFabrique(Scene):
     def construct(self):
-        prog = bloc_code(["function nouveau_missile(x, y)", "  local m = {x = x, y = y}", "  -- update, draw", "  return m", "end"], 22).to_edge(LEFT, buff=0.5).shift(UP * 2.1)
+        prog = bloc_code(["function nouveau_missile(x, y)", "  m = {x = x, y = y}", "  -- update, draw", "  return m", "end"], 22).to_edge(LEFT, buff=0.5).shift(UP * 2.1)
         tampon = VGroup(RoundedRectangle(width=2.6, height=0.9, corner_radius=0.2, stroke_color=CHANGE, stroke_width=3, fill_color=PANNEAU, fill_opacity=1),
                         code("nouveau_missile", 22, CHANGE)).move_to(LEFT * 3.6 + DOWN * 0.6)
         ecran = Ecran(px=0.02, centre=RIGHT * 3.9 + DOWN * 1.3)

@@ -481,7 +481,7 @@ La forme t'est donnée ; à toi d'y déplacer le code du missile.
 
 ```lua
 function nouveau_missile(x, y)
-  local m = {x = x, y = y, speed = 0}
+  m = {x = x, y = y, speed = 0}
 
   function m:update()
     -- le mouvement, et la remise prêt à être tiré
@@ -512,7 +512,7 @@ Les vagues et le boss demandent plusieurs ennemis. Même méthode que le missile
 
 ```lua
 function nouvel_ennemi(x, y)
-  local e = {x = x, y = y, speed = -1}
+  e = {x = x, y = y, speed = -1}
 
   function e:update()
     -- le mouvement, et le replacement à droite
