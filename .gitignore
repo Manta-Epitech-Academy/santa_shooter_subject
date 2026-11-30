@@ -1,1 +1,4 @@
 anim/__pycache__/
+# Validation codes chosen by the subject: commit only the .gpg (decrypt.sh).
+checkpoint_codes.yaml
+captures/__pycache__/
