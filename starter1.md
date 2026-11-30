@@ -308,6 +308,9 @@ Si tu appuies plusieurs fois sur le bouton, le missile est replacé devant le jo
 > ```
 >
 > Doc Lua (en anglais) : [`and`, `or`, `not`](https://www.lua.org/manual/5.3/manual.html#3.4.5)
+>
+> ![vies = 0 : le = stocke 0 dans la boîte vies. vies == 0 compare : vrai ; vies == 3 : faux, la boîte ne change pas. Puis if btn(4) and vies > 0 then : une lampe par côté. Le bloc s'exécute seulement quand les deux sont vertes : Z appuyée et vies vaut 2.](img/outil-et.webp)
+> <!-- ws:anim {src: img/outil-et.webm, chapters: img/outil-et.vtt} -->
 
 > 🧰 **Un seul missile, deux états : prêt à être tiré, tiré.** Sa vitesse dit dans lequel il est.
 >

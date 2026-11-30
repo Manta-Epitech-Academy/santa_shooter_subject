@@ -55,6 +55,9 @@ Un fond noir et cinquante étoiles qui défilent vers la gauche : le joueur semb
 > ```
 >
 > Doc TIC-80 (en anglais) : [`circ`](https://github.com/nesbox/TIC-80/wiki/circ), [`pix`](https://github.com/nesbox/TIC-80/wiki/pix)
+>
+> ![Quatre appels sur l'écran de 240 × 136. circ(60, 40, 6, 12) : un disque de rayon 6 centré en (60, 40). rect(100, 30, 40, 12, 3) : un rectangle de 40 sur 12, son coin en haut à gauche en (100, 30). line(20, 100, 200, 100, 11) : une ligne de (20, 100) à (200, 100). "VIES: " .. vies devient "VIES: 3", et print l'écrit avec son coin en (10, 120).](img/outil-dessin.webp)
+> <!-- ws:anim {src: img/outil-dessin.webm, chapters: img/outil-dessin.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -127,6 +130,11 @@ Une grosse étoile paraît proche, une petite paraît loin. Si les grosses vont 
 
 <!-- ws:toolbox -->
 #### Boîte à outils
+
+> 🧰 **Retenir une valeur de l'image précédente** : une variable qui reçoit `x` à la fin de chaque image garde la position d'avant. La différence entre les deux dit de combien le joueur a avancé depuis l'image précédente.
+>
+> ![Trois boîtes sous l'écran : ancien_x, x et x - ancien_x. Le joueur avance de 2 : la différence vaut 2. ancien_x prend la valeur de x pour l'image suivante. Le joueur ne bouge pas : 0. Il recule : -1.](img/outil-precedent.webp)
+> <!-- ws:anim {src: img/outil-precedent.webm, chapters: img/outil-precedent.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -261,6 +269,9 @@ Le jeu n'a pas encore de son. Un son au tir, un autre lors d'une collision, et u
 > 🧰 **`map(x, y, w, h, sx, sy)`** dessine la carte de tuiles peinte dans l'onglet Map. `sx` la décale sur l'écran.
 >
 > Doc TIC-80 (en anglais) : [`map`](https://github.com/nesbox/TIC-80/wiki/map), [l'éditeur de carte](https://github.com/nesbox/TIC-80/wiki/Map-Editor)
+>
+> ![La bande de sol est dessinée deux fois : en sx égal à moins le décalage, et 240 pixels plus à droite. Le décalage grandit, les deux copies glissent vers la gauche. À 240, la deuxième copie est exactement à la place de la première : le décalage repart de 0 et l'image ne saute pas.](img/outil-sol.webp)
+> <!-- ws:anim {src: img/outil-sol.webm, chapters: img/outil-sol.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -314,6 +325,9 @@ Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 > ```
 >
 > Doc Lua (en anglais) : [la concaténation](https://www.lua.org/manual/5.3/manual.html#3.4.6)
+>
+> ![Quatre appels sur l'écran de 240 × 136. circ(60, 40, 6, 12) : un disque de rayon 6 centré en (60, 40). rect(100, 30, 40, 12, 3) : un rectangle de 40 sur 12, son coin en haut à gauche en (100, 30). line(20, 100, 200, 100, 11) : une ligne de (20, 100) à (200, 100). "VIES: " .. vies devient "VIES: 3", et print l'écrit avec son coin en (10, 120).](img/outil-dessin.webp)
+> <!-- ws:anim {src: img/outil-dessin.webm, chapters: img/outil-dessin.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -349,6 +363,9 @@ Chaque ennemi touché rapporte des points, et le total est affiché à l'écran.
 > 🧰 **`rect(x, y, largeur, hauteur, couleur)`** dessine un rectangle plein : un carré par munition, ou `print` pour un nombre.
 >
 > Doc TIC-80 (en anglais) : [`rect`](https://github.com/nesbox/TIC-80/wiki/rect)
+>
+> ![Quatre appels sur l'écran de 240 × 136. circ(60, 40, 6, 12) : un disque de rayon 6 centré en (60, 40). rect(100, 30, 40, 12, 3) : un rectangle de 40 sur 12, son coin en haut à gauche en (100, 30). line(20, 100, 200, 100, 11) : une ligne de (20, 100) à (200, 100). "VIES: " .. vies devient "VIES: 3", et print l'écrit avec son coin en (10, 120).](img/outil-dessin.webp)
+> <!-- ws:anim {src: img/outil-dessin.webm, chapters: img/outil-dessin.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -614,7 +631,7 @@ enemy = nouvel_ennemi(240, 60)
 > --     ce missile touche cet ennemi ? les deux sont retirés de leur liste
 > ```
 >
-> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour.](img/outil-imbrique.webp)
+> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour. Puis : si le missile est retiré tout de suite, la boucle des ennemis relit un missile qui n'existe plus et Lua affiche une erreur. Avec une variable touche, l'ennemi est retiré, touche devient true, et le missile est retiré une fois la boucle des ennemis finie.](img/outil-imbrique.webp)
 > <!-- ws:anim {src: img/outil-imbrique.webm, chapters: img/outil-imbrique.vtt} -->
 <!-- /ws:toolbox -->
 
@@ -634,6 +651,9 @@ enemy = nouvel_ennemi(240, 60)
 > 🧰 **`spr(id, x, y, transparence, échelle)`** : le 5e paramètre agrandit le sprite, 3 pour trois fois plus grand. **`rect(x, y, largeur, hauteur, couleur)`** dessine un rectangle plein, pour la barre de vie.
 >
 > Doc TIC-80 (en anglais) : [`spr`](https://github.com/nesbox/TIC-80/wiki/spr), [`rect`](https://github.com/nesbox/TIC-80/wiki/rect)
+>
+> ![Quatre appels sur l'écran de 240 × 136. circ(60, 40, 6, 12) : un disque de rayon 6 centré en (60, 40). rect(100, 30, 40, 12, 3) : un rectangle de 40 sur 12, son coin en haut à gauche en (100, 30). line(20, 100, 200, 100, 11) : une ligne de (20, 100) à (200, 100). "VIES: " .. vies devient "VIES: 3", et print l'écrit avec son coin en (10, 120).](img/outil-dessin.webp)
+> <!-- ws:anim {src: img/outil-dessin.webm, chapters: img/outil-dessin.vtt} -->
 
 > 🧰 **Une case de plus dans la table** : un boss est un ennemi avec des points de vie.
 >
@@ -676,6 +696,9 @@ enemy = nouvel_ennemi(240, 60)
 > 🧰 **`btnp(numéro)`** est vrai seulement à l'image où le bouton vient d'être appuyé ; `btn` est vrai à chaque image tant qu'il est enfoncé.
 >
 > Doc TIC-80 (en anglais) : [`btnp`](https://github.com/nesbox/TIC-80/wiki/btnp)
+>
+> ![Une frise de 8 images. Z reste enfoncé de l'image 2 à l'image 6. btn(4) est vrai à chacune de ces 5 images : 5 tirs. btnp(4) est vrai seulement à l'image 2 : 1 tir.](img/outil-btnp.webp)
+> <!-- ws:anim {src: img/outil-btnp.webm, chapters: img/outil-btnp.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -704,7 +727,7 @@ enemy = nouvel_ennemi(240, 60)
 > --     ce missile touche cet ennemi ? les deux sont retirés de leur liste
 > ```
 >
-> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour.](img/outil-imbrique.webp)
+> ![Une boucle dans une boucle : le premier missile est comparé à chaque ennemi, un par un, puis le deuxième missile à chaque ennemi. Le compteur des missiles avance d'un cran quand celui des ennemis a fait le tour. Puis : si le missile est retiré tout de suite, la boucle des ennemis relit un missile qui n'existe plus et Lua affiche une erreur. Avec une variable touche, l'ennemi est retiré, touche devient true, et le missile est retiré une fois la boucle des ennemis finie.](img/outil-imbrique.webp)
 > <!-- ws:anim {src: img/outil-imbrique.webm, chapters: img/outil-imbrique.vtt} -->
 <!-- /ws:toolbox -->
 
@@ -826,6 +849,9 @@ enemy = nouvel_ennemi(240, 60)
 > 🧰 **`line(x0, y0, x1, y1, couleur)`** trace une ligne du point (x0, y0) au point (x1, y1).
 >
 > Doc TIC-80 (en anglais) : [`line`](https://github.com/nesbox/TIC-80/wiki/line)
+>
+> ![Quatre appels sur l'écran de 240 × 136. circ(60, 40, 6, 12) : un disque de rayon 6 centré en (60, 40). rect(100, 30, 40, 12, 3) : un rectangle de 40 sur 12, son coin en haut à gauche en (100, 30). line(20, 100, 200, 100, 11) : une ligne de (20, 100) à (200, 100). "VIES: " .. vies devient "VIES: 3", et print l'écrit avec son coin en (10, 120).](img/outil-dessin.webp)
+> <!-- ws:anim {src: img/outil-dessin.webm, chapters: img/outil-dessin.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >
@@ -872,8 +898,14 @@ Chaque arme que tu as codée est une fonction : `tir_simple()`, `tir_double()`, 
 > | 5 | X |
 >
 > Doc TIC-80 (en anglais) : [`btnp`](https://github.com/nesbox/TIC-80/wiki/btnp)
+>
+> ![Une frise de 8 images. Z reste enfoncé de l'image 2 à l'image 6. btn(4) est vrai à chacune de ces 5 images : 5 tirs. btnp(4) est vrai seulement à l'image 2 : 1 tir.](img/outil-btnp.webp)
+> <!-- ws:anim {src: img/outil-btnp.webm, chapters: img/outil-btnp.vtt} -->
 
 > 🧰 **Une variable qui dit quelle arme est active** : un nombre, 1 pour la première arme, 2 pour la deuxième. Au tir, un `if` par arme appelle la fonction de cette arme.
+>
+> ![mode = mode + 1, puis si mode dépasse 3, il revient à 1. Chaque appui sur X fait passer au mode suivant et le carré change de couleur : 1, 2, 3, puis 1 de nouveau.](img/outil-cycle.webp)
+> <!-- ws:anim {src: img/outil-cycle.webm, chapters: img/outil-cycle.vtt} -->
 
 > 🗺️ **Où et comment.** Le plan de ton code : `-- ✚` à ajouter, `-- ◀` à changer. Le reste ne bouge pas.
 >

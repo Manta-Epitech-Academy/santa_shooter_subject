@@ -1,0 +1,8 @@
+WEBVTT
+
+00:00.000 --> 00:01.800
+x - ancien_x : de combien le joueur a avancé
+
+00:01.800 --> 00:12.067
+ancien_x = x : on retient pour l'image suivante
+

@@ -1,6 +1,7 @@
 # Partie 2, Vagues + Double tir : une boucle dans une boucle. Chaque missile est comparé à chaque
 # ennemi : le compteur des ennemis fait le tour pour le missile 1, puis pour le missile 2. Le
-# missile qui touche et l'ennemi touché sont retirés.
+# missile qui touche et l'ennemi touché sont retirés. Puis : retirer le missile tout de suite
+# donne une erreur à l'ennemi suivant ; touche = true, le missile est retiré après la boucle.
 #
 #   capture.py anim anim/imbrique.py LImbrique -o img/outil-imbrique.webp --fps 30
 from manim import *
@@ -46,3 +47,31 @@ class LImbrique(Scene):
         p = phrase("2 missiles × 3 ennemis : 6 comparaisons à chaque image")
         self.play(FadeIn(p), run_time=0.3)
         self.wait(1.6)
+        self.play(*[FadeOut(x) for x in self.mobjects], run_time=0.5)
+
+        def carte(t, c):
+            return VGroup(RoundedRectangle(width=1.1, height=0.8, corner_radius=0.1, stroke_color=c, fill_color=PANNEAU, fill_opacity=1), code(t, 22, c))
+        m = VGroup(*[carte(f"m{i+1}", C_MISSILE) for i in range(2)]).arrange(RIGHT, buff=0.3).move_to(UP * 1.6 + LEFT * 3.5)
+        en = VGroup(*[carte(f"e{i+1}", C_ENNEMI) for i in range(3)]).arrange(RIGHT, buff=0.3).move_to(UP * 1.6 + RIGHT * 2.5)
+        self.add(texte("bullets", 20, DOUX).next_to(m, UP, buff=0.15), texte("enemies", 20, DOUX).next_to(en, UP, buff=0.15), m, en)
+        ci = SurroundingRectangle(m[1], color=LU, buff=0.08); cj = SurroundingRectangle(en[2], color=CHANGE, buff=0.08)
+        self.next_section("retiré tout de suite : la boucle relit un missile qui n'existe plus")
+        p = phrase("m2 retiré tout de suite : la boucle des ennemis relit un m2 qui n'existe plus")
+        self.play(FadeIn(p), Create(ci), Create(cj), run_time=0.4); self.wait(0.6)
+        self.play(Flash(en[2], color=ALERTE), run_time=0.4)
+        self.play(FadeOut(en[2]), FadeOut(m[1]), run_time=0.4)
+        self.play(cj.animate.move_to(en[1]), run_time=0.3)
+        err = code("attempt to index a nil value", 24, FAUX).move_to(DOWN * 0.4)
+        self.play(FadeIn(err), Indicate(ci, color=FAUX), run_time=0.6); self.wait(1.8)
+        self.play(*[FadeOut(x) for x in [err, p, ci, cj]], FadeIn(en[2]), FadeIn(m[1]), run_time=0.4)
+        self.next_section("touche = true : le missile est retiré après la boucle des ennemis")
+        ci = SurroundingRectangle(m[1], color=LU, buff=0.08); cj = SurroundingRectangle(en[2], color=CHANGE, buff=0.08)
+        drapeau = code("touche = false", 24, DOUX).move_to(DOWN * 0.4)
+        p = phrase("e3 retiré, touche = true ; m2 retiré après la boucle des ennemis")
+        self.play(FadeIn(p), Create(ci), Create(cj), FadeIn(drapeau), run_time=0.4); self.wait(0.5)
+        self.play(Flash(en[2], color=ALERTE), FadeOut(en[2]), Transform(drapeau, code("touche = true", 24, VRAI).move_to(drapeau)), run_time=0.5)
+        for j in (1, 0):
+            self.play(cj.animate.move_to(en[j]), run_time=0.35)
+            self.play(Indicate(code("touche == false ?", 22, LU).next_to(drapeau, DOWN, buff=0.3), color=FAUX), run_time=0.4)
+        self.play(FadeOut(cj), run_time=0.2)
+        self.play(FadeOut(m[1]), FadeOut(ci), run_time=0.5); self.wait(2)

@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:03.600
+circ : un disque autour de (x, y)
+
+00:03.600 --> 00:07.200
+rect : un rectangle depuis son coin
+
+00:07.200 --> 00:10.800
+line : d'un point à un autre
+
+00:10.800 --> 00:16.900
+.. colle un texte et un nombre, print l'écrit
+

@@ -1,5 +1,11 @@
 WEBVTT
 
-00:00.000 --> 00:09.097
+00:00.000 --> 00:09.597
 chaque missile contre chaque ennemi
+
+00:09.597 --> 00:14.497
+retiré tout de suite : la boucle relit un missile qui n'existe plus
+
+00:14.497 --> 00:20.129
+touche = true : le missile est retiré après la boucle des ennemis
 
