@@ -2,5 +2,5 @@
 # Hors du markdown : une réponse imprimée à côté de sa question n'en est plus une.
 answers:
   # Partie 1, Intro : Découvrir TIC-80.
-  intro-tic80-1: "B"   # x = 0 puis x = x + 1 à chaque appel : x vaut toujours 1
-  intro-tic80-2: "A"   # un changement du code compte au prochain run
+  intro-tic80-1: "B"   # x = x + 1 à chaque image, 60 images par seconde : 60 pixels
+  intro-tic80-2: "A"   # un changement du code compte après RESTART GAME

@@ -43,18 +43,18 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
    ![Dans la console, run puis Entrée : le jeu d'exemple démarre, le personnage se déplace avec les flèches et le texte HELLO WORLD! est affiché.](img/intro-run.gif)
 
 3. Appuie sur <kbd>Échap</kbd> : le menu de TIC-80 s'ouvre.
-4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par ton prénom, en majuscules. Dans le menu, choisis RESTART GAME : ton prénom s'affiche.
+4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par `"JOYEUX NOEL"`. Dans le menu, choisis RESTART GAME : JOYEUX NOEL s'affiche.
 
-**C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux deux questions.
+**C'est réussi si :** JOYEUX NOEL s'affiche dans le jeu, et tu as répondu aux deux questions.
 
 <!-- ws: {type: quiz, id: intro-tic80-1, title: "La boucle de jeu", kind: single} -->
-> Dans `function TIC()`, la première ligne est `x = 0` et la suivante `x = x + 1`. Le bonnet est dessiné en `x`. Que fait-il ?
-- A. Il avance d'un pixel à chaque image
-- B. Il reste au même endroit
-- C. Il sort de l'écran tout de suite
+> Dans le jeu d'exemple, `x=96` est écrit hors de `TIC()`, et `if btn(3) then x=x+1 end` dedans. Tu gardes la flèche droite enfoncée une seconde : de combien de pixels le personnage avance-t-il ?
+- A. 1 pixel
+- B. 60 pixels
+- C. 96 pixels
 
 <!-- ws: {type: quiz, id: intro-tic80-2, title: "Changer le code", kind: single} -->
-> Tu as remplacé « HELLO WORLD! » par ton prénom dans l'éditeur, mais le jeu affiche toujours HELLO WORLD!. Que manque-t-il ?
+> Tu as remplacé « HELLO WORLD! » par « JOYEUX NOEL » dans l'éditeur, mais le jeu affiche toujours HELLO WORLD!. Que manque-t-il ?
 - A. Relancer le jeu : Échap, puis RESTART GAME
 - B. Redessiner le texte dans le studio
 - C. Attendre 60 images
