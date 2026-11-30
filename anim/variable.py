@@ -2,7 +2,7 @@
 # contient 20, et le jeu dessine le bonnet là où dit la boîte. Changer la boîte
 # déplace le bonnet. Le piège : x = 20 écrit dans TIC() remplit la boîte à
 # chaque tour, et le bonnet n'avance pas malgré l'appui sur le bouton. Hors de TIC(), la
-# boîte est remplie une seule fois, et le bonnet avance.
+# boîte est initialisée une seule fois, et le bonnet avance.
 #
 #   capture.py anim anim/variable.py LaVariable -o img/outil-variable.webp --fps 30
 from manim import *
@@ -79,10 +79,10 @@ class LaVariable(Scene):
         self.wait(0.6)
 
         # 4. Hors de TIC() : une seule fois.
-        self.next_section("hors de TIC() : remplie une seule fois, le bonnet avance")
+        self.next_section("hors de TIC() : initialisée une seule fois, le bonnet avance")
         self.play(FadeOut(p), FadeOut(tuyau), run_time=0.3)
         prog2 = bloc_code(["x = 20", "", "function TIC()", "  -- le bouton fait", "  -- avancer x", "end"], 24).move_to(prog).align_to(prog, LEFT)
-        p = phrase("x = 20 hors de TIC() : remplie une seule fois, le bonnet avance")
+        p = phrase("x = 20 hors de TIC() : initialisée une seule fois, le bonnet avance")
         self.play(FadeTransform(prog, prog2), FadeIn(p), run_time=0.6)
         self.play(Transform(touche, manette("→", True).move_to(touche)), run_time=0.15)
         for t in range(5, 9):

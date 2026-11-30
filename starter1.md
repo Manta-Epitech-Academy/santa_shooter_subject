@@ -12,17 +12,18 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 <!-- ws:toolbox -->
 ### Boîte à outils
 
-> 🧰 **La fenêtre TIC-80** a trois zones : à gauche le jeu et sa console, à droite l'éditeur de code, dessous le terminal Lua.
+> 🧰 **La fenêtre TIC-80** a deux zones : à gauche le jeu et sa console, à droite l'éditeur de code.
 >
-> ![Le bouton Ouvrir TIC-80, encadré, ouvre la fenêtre à côté du sujet : à gauche le jeu avec sa console, encadrée, à droite l'éditeur de code, dessous le terminal Lua.](img/tic80-fenetre.png)
+> ![Le bouton Ouvrir TIC-80, encadré, ouvre la fenêtre à côté du sujet : à gauche le jeu avec sa console, encadrée, à droite l'éditeur de code.](img/tic80-fenetre.png)
 
-> 🧰 **La console** est la zone du jeu quand aucun jeu ne tourne. Clique dedans, puis tape une commande et Entrée :
+> 🧰 **La console** est la zone du jeu quand aucun jeu ne tourne. Clique dedans, tape `run` puis Entrée : le jeu se lance.
+
+> 🧰 **Le menu de TIC-80** : pendant le jeu, appuie sur <kbd>Échap</kbd>. Les flèches choisissent une ligne, <kbd>Z</kbd> la valide.
 >
-> | commande | effet |
+> | ligne du menu | effet |
 > |---|---|
-> | `run` | lance le jeu |
-> | `studio` | ouvre les éditeurs : sprites, carte, sons, musique |
-> | <kbd>Échap</kbd> | arrête le jeu et revient à la console |
+> | RESTART GAME | relance le jeu, avec ton code tel qu'il est dans l'éditeur |
+> | OPEN STUDIO | ouvre le studio : sprites, carte, sons, musique. <kbd>Échap</kbd> y ramène à la console, puis `run` |
 
 > 🧰 **Un jeu, c'est une boucle.** TIC-80 appelle ta fonction `TIC` 60 fois par seconde : à chaque appel, le jeu change ses nombres, efface l'écran, puis dessine.
 >
@@ -41,8 +42,8 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 
    ![Dans la console, run puis Entrée : le jeu d'exemple démarre, le personnage se déplace avec les flèches et le texte HELLO WORLD! est affiché.](img/intro-run.gif)
 
-3. Appuie sur <kbd>Échap</kbd> : le jeu s'arrête, la console revient.
-4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par ton prénom, en majuscules. Relance avec `run` : ton prénom s'affiche.
+3. Appuie sur <kbd>Échap</kbd> : le menu de TIC-80 s'ouvre.
+4. Dans l'éditeur, trouve la ligne avec `"HELLO WORLD!"` et remplace ce texte par ton prénom, en majuscules. Dans le menu, choisis RESTART GAME : ton prénom s'affiche.
 
 **C'est réussi si :** ton prénom s'affiche dans le jeu, et tu as répondu aux deux questions.
 
@@ -54,7 +55,7 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 
 <!-- ws: {type: quiz, id: intro-tic80-2, title: "Changer le code", kind: single} -->
 > Tu as remplacé « HELLO WORLD! » par ton prénom dans l'éditeur, mais le jeu affiche toujours HELLO WORLD!. Que manque-t-il ?
-- A. Arrêter le jeu avec Échap, puis le relancer avec `run`
+- A. Relancer le jeu : Échap, puis RESTART GAME
 - B. Redessiner le texte dans le studio
 - C. Attendre 60 images
 
@@ -69,9 +70,9 @@ Un sprite, c'est un dessin de 8 pixels sur 8. Le tien : le bonnet du Père Noël
 <!-- ws:toolbox -->
 ### Boîte à outils
 
-> 🧰 **Le studio** : dans la console, tape `studio`. Choisis la case 0, dessine pixel par pixel.
+> 🧰 **Le studio** : lance le jeu, appuie sur <kbd>Échap</kbd>, puis choisis OPEN STUDIO. Choisis la case 0, dessine pixel par pixel.
 >
-> ![Dans la console de TIC-80, on tape studio puis Entrée : l'éditeur de sprites s'ouvre.](img/sprite-studio.gif)
+> ![Pendant le jeu, Échap ouvre le menu de TIC-80. La flèche du bas descend jusqu'à OPEN STUDIO, Z l'ouvre : l'éditeur de sprites s'affiche.](img/sprite-studio.gif)
 >
 > ![On choisit la case #0, puis on dessine le sprite pixel par pixel : d'abord le blanc, ensuite le rouge.](img/sprite-dessin.gif)
 
@@ -130,7 +131,7 @@ Le bonnet s'affiche. Maintenant, il bouge avec les flèches.
 > print(vies)   --> 3
 > ```
 >
-> ![player x devient x, en rouge comme le bonnet. x = 20 : la boîte x contient 20, et le jeu dessine le bonnet à 20. x = 120 : le bonnet est à 120. Écrite dans TIC(), la ligne x = 20 s'exécute à chaque tour : x est remis à 20, le bonnet n'avance pas malgré l'appui sur le bouton. Hors de TIC(), la boîte est remplie une seule fois et le bonnet avance.](img/outil-variable.webp)
+> ![player x devient x, en rouge comme le bonnet. x = 20 : la boîte x contient 20, et le jeu dessine le bonnet à 20. x = 120 : le bonnet est à 120. Écrite dans TIC(), la ligne x = 20 s'exécute à chaque tour : x est remis à 20, le bonnet n'avance pas malgré l'appui sur le bouton. Hors de TIC(), la boîte est initialisée une seule fois et le bonnet avance.](img/outil-variable.webp)
 > <!-- ws:anim {src: img/outil-variable.webm, chapters: img/outil-variable.vtt} -->
 >
 > Doc Lua (en anglais) : [les variables](https://www.lua.org/manual/5.3/manual.html#3.2)
@@ -339,7 +340,7 @@ Un ennemi, immobile pour l'instant.
 <!-- ws:toolbox -->
 ### Boîte à outils
 
-> 🧰 **Le studio pendant que le jeu tourne** : <kbd>Échap</kbd>, puis OPEN STUDIO.
+> 🧰 **Le studio**, comme pour ton bonnet : <kbd>Échap</kbd>, puis OPEN STUDIO.
 >
 > ![Depuis le jeu qui tourne : la touche Échap (à gauche de la manette) ouvre le menu de TIC-80, la flèche du bas descend jusqu'à OPEN STUDIO, le bouton A l'ouvre. On choisit ensuite une case libre et on dessine l'ennemi pixel par pixel : d'abord le vert, ensuite les deux yeux rouges.](img/ennemi-dessin.gif)
 <!-- /ws:toolbox -->
