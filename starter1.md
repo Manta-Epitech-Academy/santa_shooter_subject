@@ -27,7 +27,7 @@ TIC-80 est une console de jeu virtuelle : un écran de 240 × 136 pixels, une ma
 
 > 🧰 **Un jeu, c'est une boucle.** TIC-80 appelle ta fonction `TIC` 60 fois par seconde : à chaque appel, le jeu change ses nombres, efface l'écran, puis dessine.
 >
-> ![La boucle de jeu, x en rouge comme le bonnet. x = 0 s'exécute une fois. Puis TIC tourne : x = 0 + 1 donne x = 1, cls vide l'écran, spr dessine le bonnet à la position x. Tour après tour, de plus en plus vite : le bonnet avance d'un pixel par image.](img/intro-boucle.webp)
+> ![La boucle de jeu, avec le personnage du jeu d'exemple, x en bleu comme lui. x = 0 s'exécute une fois. Puis TIC tourne : x = 0 + 1 donne x = 1, cls vide l'écran, spr dessine le personnage à la position x. Tour après tour, de plus en plus vite : le personnage avance d'un pixel par image.](img/intro-boucle.webp)
 > <!-- ws:anim {src: img/intro-boucle.webm, chapters: img/intro-boucle.vtt} -->
 <!-- /ws:toolbox -->
 

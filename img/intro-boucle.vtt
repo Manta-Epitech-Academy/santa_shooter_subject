@@ -7,8 +7,8 @@ x = 0 : une seule fois, au lancement
 x = x + 1 : x = 0 + 1, donc x = 1
 
 00:08.300 --> 00:11.900
-cls efface l'écran, spr dessine le bonnet
+cls efface l'écran, spr dessine le personnage
 
-00:11.900 --> 00:20.666
+00:11.900 --> 00:20.665
 et on recommence : 60 fois par seconde
 
