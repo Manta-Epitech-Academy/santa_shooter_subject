@@ -288,12 +288,12 @@ Si tu appuies plusieurs fois sur le bouton, le missile est replacé devant le jo
 <!-- ws:toolbox -->
 ### Boîte à outils
 
-> 🧰 **`==`** compare deux valeurs. `=` stocke : `if vies = 0 then` est une erreur.
+> 🧰 **`==`** compare deux valeurs. `=` stocke : `if sauts = 0 then` est une erreur.
 >
 > ```lua
-> vies = 0
-> print(vies == 0)   --> true
-> print(vies == 3)   --> false
+> sauts = 0
+> print(sauts == 0)   --> true
+> print(sauts == 2)   --> false
 > ```
 >
 > Doc Lua (en anglais) : [les comparaisons](https://www.lua.org/manual/5.3/manual.html#3.4.4)
@@ -310,7 +310,7 @@ Si tu appuies plusieurs fois sur le bouton, le missile est replacé devant le jo
 >
 > Doc Lua (en anglais) : [`and`, `or`, `not`](https://www.lua.org/manual/5.3/manual.html#3.4.5)
 >
-> ![vies = 0 : le = stocke 0 dans la boîte vies. vies == 0 compare : vrai ; vies == 3 : faux, la boîte ne change pas. Puis if btn(4) and vies > 0 then : une lampe par côté. Le bloc s'exécute seulement quand les deux sont vertes : Z appuyée et vies vaut 2.](img/outil-et.webp)
+> ![sauts = 0 : le = stocke 0 dans la boîte sauts. sauts == 0 compare : vrai ; sauts == 2 : faux, la boîte ne change pas. Puis if btn(4) and sauts < 2 then, avec un petit personnage qui saute : au sol, sauts vaut 0, Z appuyée, les deux côtés vrais, il saute et sauts passe à 1 ; en l'air, sauts vaut 1, deuxième saut, sauts passe à 2 ; sauts vaut 2, 2 < 2 est faux, pas de troisième saut, il retombe et sauts repart de 0. Puis en continu : Z, Z, Z, vrai, vrai, faux.](img/outil-et.webp)
 > <!-- ws:anim {src: img/outil-et.webm, chapters: img/outil-et.vtt} -->
 
 > 🧰 **Un seul missile, deux états : prêt à être tiré, tiré.** Sa vitesse dit dans lequel il est.
