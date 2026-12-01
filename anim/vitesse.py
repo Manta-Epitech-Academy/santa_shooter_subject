@@ -42,7 +42,7 @@ class LeVecteurVitesse(Scene):
             yy = 20 + n * 28
             missiles.add(always_redraw(lambda v=v, yy=yy: ecran.sprite("missile", int(110 + v * t.get_value()), yy, 2)))
         labels = VGroup(*[etiquette(f"{v:+d}" if v else "0", ALERTE, 22).move_to(ecran.pos(14, 20 + n * 28 + 6)) for n, v in enumerate(vitesses)])
-        fleches = VGroup(*[Arrow(ecran.pos(26, 20 + n * 28 + 6), ecran.pos(26 + v * 12, 20 + n * 28 + 6), buff=0, color=CIEL, stroke_width=4,
+        fleches = VGroup(*[Arrow(ecran.pos(56, 20 + n * 28 + 6), ecran.pos(56 + v * 12, 20 + n * 28 + 6), buff=0, color=CIEL, stroke_width=4,
                                  max_tip_length_to_length_ratio=0.3) for n, v in enumerate(vitesses) if v])
         self.play(FadeIn(p), FadeIn(missiles), FadeIn(labels), FadeIn(fleches), run_time=0.4)
         self.play(t.animate.set_value(40), run_time=2.4, rate_func=linear)
