@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00.000 --> 00:04.100
+au repos : le missile attend en (10, 10)
+
+00:04.100 --> 00:06.299
+Z appuyée : la position du joueur, et une vitesse
+
+00:06.299 --> 00:12.299
+à chaque image, mx augmente de vmx
+
+00:12.299 --> 00:15.499
+sorti à droite : il continue, hors de vue
+

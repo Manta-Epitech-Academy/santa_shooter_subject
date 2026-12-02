@@ -265,6 +265,11 @@ Un appui sur le bouton de tir lance le missile tout droit, depuis le joueur.
 >
 > ![Trois chapitres. Au ralenti, avec une vitesse de +24 pour bien voir : à chaque image, mx augmente de 24, 8 puis 32 puis 56, avec un compteur d'images. Quatre missiles, leur vitesse écrite à gauche : avec 0 le missile ne bouge pas, avec -2 il recule, plus la flèche est longue, plus il va vite. Une vitesse de +2 sur x et de +1 sur y : l'objet avance en diagonale.](img/vitesse-vecteur.webp)
 > <!-- ws:anim {src: img/vitesse-vecteur.webm, chapters: img/vitesse-vecteur.vtt} -->
+
+> 🧰 **Le tir, image par image** : au repos, le missile attend là où l'étape d'avant l'a placé. Au tir, il prend la position du joueur et une vitesse ; ensuite, à chaque image, sa position augmente de sa vitesse.
+>
+> ![Le missile attend en haut à gauche : mx = 10, my = 10, et sa vitesse vaut 0. Z appuyée : il prend la position du joueur, mx = 20 et my = 60, et une vitesse de 3. Au ralenti, à chaque image, mx augmente de vmx : 20, 23, 26, avec un compteur d'images. À vitesse réelle, il traverse l'écran ; sorti à droite, mx continue d'augmenter et le missile n'est plus visible.](img/tir-repos.webp)
+> <!-- ws:anim {src: img/tir-repos.webm, chapters: img/tir-repos.vtt} -->
 <!-- /ws:toolbox -->
 
 ### Mise en application
@@ -274,7 +279,7 @@ Un appui sur le bouton de tir lance le missile tout droit, depuis le joueur.
 
 🔤 <var class="missile">vmx</var> : variable qui représente la vitesse du missile en x (horizontale).
 
-![Appui sur Z : le missile est tiré depuis la position du joueur et traverse l'écran vers la droite. La manette sous le jeu allume le bouton au moment de l'appui.](img/tir-premier.gif)
+![Le missile attend en haut à gauche, là où l'étape d'avant l'a placé. Appui sur Z : il part de la position du joueur et traverse l'écran vers la droite. La manette sous le jeu allume le bouton au moment de l'appui.](img/tir-premier.gif)
 
 **C'est réussi si :** le missile part du bonnet et traverse l'écran sans dévier.
 
@@ -398,6 +403,7 @@ L'ennemi avance tout seul vers la gauche. Sorti à gauche, il est replacé à dr
 
 ## Ennemi contre joueur
 <!-- ws: {type: exercise, id: collision-enemy-player, points: 500} -->
+<!-- étape de modelage : la formule de collision (AABB) est donnée volontairement ; « Missile contre ennemi » est la mise en pratique -->
 
 L'ennemi passe sur le bonnet sans que rien n'arrive. Quand ils se touchent, les deux sont replacés à leur position de départ.
 
@@ -418,6 +424,19 @@ L'ennemi passe sur le bonnet sans que rien n'arrive. Quand ils se touchent, les 
 > ![Pas de collision : les deux boîtes ne se touchent pas.](img/collision-non.png)
 >
 > ![Collision : les deux boîtes se chevauchent (zone rayée).](img/collision-oui.png)
+
+> 🧰 **La formule de collision** (AABB : des boîtes alignées sur les axes). Quatre comparaisons, deux par axe, reliées par `and`. Pour une boîte a et une boîte b :
+>
+> ```lua
+> if ax < bx + bw and ax + aw > bx and ay < by + bh and ay + ah > by then
+>   -- les deux boîtes se touchent
+> end
+> ```
+>
+> Ici, a est le bonnet (`x`, `y`), b l'ennemi (`ex`, `ey`), et les deux font 8 pixels de côté.
+>
+> ![Deux boîtes : a, le bonnet, en (10, 6), b, l'ennemi, en (15, 10), toutes les deux de 8 sur 8. Sur X, 10 < 15 + 8 et 10 + 8 > 15 : vrai. Sur Y, 6 < 10 + 8 et 6 + 8 > 10 : vrai. Les nombres deviennent des noms : ax, ay, aw, ah pour a, bx, by, bw, bh pour b. Les quatre comparaisons, reliées par and, deviennent la formule : collision oui. Puis b s'écarte jusqu'à bx = 20 : ax + aw > bx devient faux, plus de collision.](img/collision-formule.webp)
+> <!-- ws:anim {src: img/collision-formule.webm, chapters: img/collision-formule.vtt} -->
 <!-- /ws:toolbox -->
 
 ### Mise en application
