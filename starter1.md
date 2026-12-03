@@ -479,7 +479,16 @@ Tes deux tests font le même calcul avec des variables différentes. Un calcul �
 > print(double(4))   --> 8
 > ```
 >
-> ![function double(n) : une machine nommée double. print(double(4)) : 4 entre et devient n, return renvoie n * 2, 8 s'affiche. double(10) : le même calcul, 20. Dans le jeu, deux boîtes entrent dans check_collision et true ou false ressort.](img/outil-fonction.webp)
+> Une fonction peut recevoir plusieurs valeurs : ses paramètres sont séparés par des virgules, et les valeurs de l'appel y entrent dans l'ordre.
+>
+> ```lua
+> function aire(largeur, hauteur)
+>   return largeur * hauteur
+> end
+> print(aire(3, 4))   --> 12
+> ```
+>
+> ![function double(n) : une machine nommée double. print(double(4)) : 4 entre et devient n, return renvoie n * 2, 8 s'affiche. double(10) : le même calcul, 20. Puis function aire(largeur, hauteur) : deux paramètres ; aire(3, 4) : 3 entre dans largeur, 4 dans hauteur, 12 sort. Dans le jeu, les nombres des deux boîtes entrent dans check_collision et true ou false ressort.](img/outil-fonction.webp)
 > <!-- ws:anim {src: img/outil-fonction.webm, chapters: img/outil-fonction.vtt} -->
 >
 > Doc Lua (en anglais) : [les fonctions](https://www.lua.org/manual/5.3/manual.html#3.4.11)

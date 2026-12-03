@@ -9,6 +9,9 @@ double(4) : 4 entre, 8 sort
 00:07.667 --> 00:10.865
 double(10) : le même calcul, réutilisé
 
-00:10.865 --> 00:14.965
+00:10.865 --> 00:18.265
+plusieurs paramètres : aire(largeur, hauteur)
+
+00:18.265 --> 00:22.665
 dans le jeu : check_collision renvoie true ou false
 
